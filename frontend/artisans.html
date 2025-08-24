@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Artisans - Plateforme Artisanat Sénégalais</title>
+    <meta name="description" content="Découvrez nos artisans talentueux du Sénégal. Chaque artisan apporte son savoir-faire unique et sa passion pour l'artisanat traditionnel.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Nos Artisans - Artisanat Sénégalais">
+    <meta property="og:description" content="Artisans talentueux du Sénégal et leurs créations uniques">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://artisanat-senegal.com/artisans">
+    
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Artisans Sénégalais",
+        "description": "Liste des artisans talentueux du Sénégal",
+        "url": "https://artisanat-senegal.com/artisans"
+    }
+    </script>
+    
+    <!-- Preload fonts -->
+    <link rel="preload" href="https://rsms.me/inter/inter.css" as="style">
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+    
+    <!-- Heroicons -->
+    <script src="https://unpkg.com/heroicons@2.0.18/24/outline/esm/index.js" type="module"></script>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/dark.css">
+    <link rel="stylesheet" href="assets/css/senegal.css">
+</head>
+<body>
+    <!-- Skip link -->
+    <a href="#main-content" class="skip-link">Passer au contenu principal</a>
+    
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="container">
+            <div class="header__content">
+                <a href="index.html" class="header__brand" aria-label="Retour à l'accueil">
+                    <h1>Artisanat Sénégalais</h1>
+                </a>
+                
+                <nav class="nav" role="navigation" aria-label="Navigation principale">
+                    <ul class="nav__list">
+                        <li><a href="index.html" class="nav__link">Accueil</a></li>
+                        <li><a href="products.html" class="nav__link">Produits</a></li>
+                        <li><a href="artisans.html" class="nav__link nav__link--active" aria-current="page">Artisans</a></li>
+                        <li><a href="contact.html" class="nav__link">Contact</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header__actions">
+                    <button class="btn btn--ghost favorites-btn" aria-label="Voir mes favoris">
+                        <svg class="icon" aria-hidden="true">
+                            <use href="#heart"></use>
+                        </svg>
+                        <span class="favorites-count">0</span>
+                    </button>
+                    
+                    <button class="theme-toggle" aria-label="Basculer le thème">
+                        <svg class="icon icon--sun" aria-hidden="true">
+                            <use href="#sun"></use>
+                        </svg>
+                        <svg class="icon icon--moon" aria-hidden="true">
+                            <use href="#moon"></use>
+                        </svg>
+                    </button>
+                    
+                    <button class="burger-menu" aria-label="Menu mobile" aria-expanded="false">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main content -->
+    <main id="main-content" class="main" role="main">
+        <!-- Page header -->
+        <section class="page-header">
+            <div class="container">
+                <h1 class="page-title">Nos Artisans</h1>
+                <p class="page-description">Découvrez nos artisans talentueux et leurs histoires uniques</p>
+            </div>
+        </section>
+        
+        <!-- Search and filters -->
+        <section class="search-filters">
+            <div class="container">
+                <div class="search-filters__content">
+                    <!-- Search bar -->
+                    <div class="search-bar">
+                        <svg class="icon icon--search" aria-hidden="true">
+                            <use href="#magnifying-glass"></use>
+                        </svg>
+                        <input 
+                            type="search" 
+                            id="search-input" 
+                            class="search-input" 
+                            placeholder="Rechercher un artisan..."
+                            aria-label="Rechercher un artisan"
+                        >
+                    </div>
+                    
+                    <!-- Filters -->
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label for="region-filter" class="filter-label">Région</label>
+                            <select id="region-filter" class="filter-select">
+                                <option value="">Toutes les régions</option>
+                                <option value="dakar">Dakar</option>
+                                <option value="thies">Thiès</option>
+                                <option value="saint-louis">Saint-Louis</option>
+                                <option value="kaolack">Kaolack</option>
+                                <option value="ziguinchor">Ziguinchor</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="specialty-filter" class="filter-label">Spécialité</label>
+                            <select id="specialty-filter" class="filter-select">
+                                <option value="">Toutes les spécialités</option>
+                            </select>
+                        </div>
+                        
+                        <button id="clear-filters" class="btn btn--outline">Effacer les filtres</button>
+                    </div>
+                    
+                    <!-- Sort options -->
+                    <div class="sort-options">
+                        <label for="sort-select" class="sort-label">Trier par :</label>
+                        <select id="sort-select" class="sort-select">
+                            <option value="name">Nom A-Z</option>
+                            <option value="-name">Nom Z-A</option>
+                            <option value="created_at">Plus récents</option>
+                            <option value="-created_at">Plus anciens</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Artisans grid -->
+        <section class="artisans-section">
+            <div class="container">
+                <div class="artisans__header">
+                    <div class="artisans__info">
+                        <span id="artisans-count" class="artisans-count">0 artisans trouvés</span>
+                    </div>
+                    
+                    <div class="view-options">
+                        <button class="view-toggle view-toggle--grid active" aria-label="Vue grille">
+                            <svg class="icon" aria-hidden="true">
+                                <use href="#squares-2x2"></use>
+                            </svg>
+                        </button>
+                        <button class="view-toggle view-toggle--list" aria-label="Vue liste">
+                            <svg class="icon" aria-hidden="true">
+                                <use href="#list-bullet"></use>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Loading state -->
+                <div id="loading" class="loading" aria-hidden="true">
+                    <div class="loading__spinner"></div>
+                    <p>Chargement des artisans...</p>
+                </div>
+                
+                <!-- Artisans grid -->
+                <div id="artisans-grid" class="artisans__grid" aria-live="polite"></div>
+                
+                <!-- Empty state -->
+                <div id="empty-state" class="empty-state" aria-hidden="true">
+                    <svg class="icon icon--empty" aria-hidden="true">
+                        <use href="#magnifying-glass"></use>
+                    </svg>
+                    <h3>Aucun artisan trouvé</h3>
+                    <p>Essayez de modifier vos critères de recherche ou de filtres</p>
+                    <button id="reset-search" class="btn btn--primary">Réinitialiser la recherche</button>
+                </div>
+                
+                <!-- Pagination -->
+                <nav id="pagination" class="pagination" aria-label="Navigation des pages" aria-hidden="true">
+                    <button class="pagination__prev" aria-label="Page précédente">
+                        <svg class="icon" aria-hidden="true">
+                            <use href="#chevron-left"></use>
+                        </svg>
+                        Précédent
+                    </button>
+                    
+                    <div class="pagination__pages" aria-label="Pages"></div>
+                    
+                    <button class="pagination__next" aria-label="Page suivante">
+                        Suivant
+                        <svg class="icon" aria-hidden="true">
+                            <use href="#chevron-right"></use>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h3>Artisanat Sénégalais</h3>
+                    <p>Valoriser et promouvoir l'excellence de l'artisanat traditionnel sénégalais</p>
+                </div>
+                
+                <div class="footer__section">
+                    <h4>Navigation</h4>
+                    <ul class="footer__links">
+                                                 <li><a href="index.html">Accueil</a></li>
+                        <li><a href="products.html">Produits</a></li>
+                        <li><a href="artisans.html">Artisans</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer__section">
+                    <h4>Contact</h4>
+                    <ul class="footer__contact">
+                        <li>📧 contact@artisanat-senegal.com</li>
+                        <li>📱 +221 77 123 45 67</li>
+                        <li>📍 Dakar, Sénégal</li>
+                    </ul>
+                </div>
+                
+                <div class="footer__section">
+                    <h4>Suivez-nous</h4>
+                    <div class="footer__social">
+                        <a href="#" aria-label="Facebook">
+                            <svg class="icon" aria-hidden="true">
+                                <use href="#facebook"></use>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <svg class="icon" aria-hidden="true">
+                                <use href="#instagram"></use>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Twitter">
+                            <svg class="icon" aria-hidden="true">
+                                <use href="#twitter"></use>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer__bottom">
+                <p>&copy; 2024 Artisanat Sénégalais. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script type="module" src="assets/js/main.js"></script>
+    <script type="module" src="assets/js/pages/artisans.js"></script>
+</body>
+</html>
+
+
+

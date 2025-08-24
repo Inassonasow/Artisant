@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+
+# Allow all pages
+Allow: /index.html
+Allow: /pages/
+Allow: /assets/
+
+# Disallow admin and API endpoints
+Disallow: /admin/
+Disallow: /api/
+
+# Sitemap location
+Sitemap: https://artisanat-senegal.com/sitemap.xml
+
+# Crawl delay (optional)
+Crawl-delay: 1
+

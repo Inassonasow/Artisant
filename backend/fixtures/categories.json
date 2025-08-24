@@ -1,0 +1,56 @@
+[
+  {
+    "model": "apps.core.category",
+    "pk": 1,
+    "fields": {
+      "name": "Bijoux traditionnels",
+      "slug": "bijoux-traditionnels",
+      "description": "Bijoux artisanaux en or, argent et pierres précieuses du Sénégal",
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "apps.core.category",
+    "pk": 2,
+    "fields": {
+      "name": "Textiles et tissus",
+      "slug": "textiles-et-tissus",
+      "description": "Boubou, pagne, tissus traditionnels et vêtements artisanaux",
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "apps.core.category",
+    "pk": 3,
+    "fields": {
+      "name": "Poterie et céramique",
+      "slug": "poterie-et-ceramique",
+      "description": "Vases, pots et objets décoratifs en terre cuite",
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "apps.core.category",
+    "pk": 4,
+    "fields": {
+      "name": "Sculpture sur bois",
+      "slug": "sculpture-sur-bois",
+      "description": "Statuettes, masques et objets décoratifs sculptés",
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "apps.core.category",
+    "pk": 5,
+    "fields": {
+      "name": "Cuir et maroquinerie",
+      "slug": "cuir-et-maroquinerie",
+      "description": "Sacs, sandales et accessoires en cuir traditionnel",
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  }
+]
+
+
+
+

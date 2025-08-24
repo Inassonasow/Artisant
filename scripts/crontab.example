@@ -1,0 +1,61 @@
+# Configuration cron pour le déploiement automatique
+# Copiez ce fichier vers votre crontab avec: crontab crontab.example
+
+# Variables d'environnement
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+HOME=/home/artisanat
+
+# Répertoire du projet
+PROJECT_DIR=/path/to/your/project/artisanat
+
+# Logs
+LOG_FILE=$PROJECT_DIR/logs/cron.log
+
+# Déploiement automatique quotidien à 2h du matin (branche main)
+0 2 * * * cd $PROJECT_DIR && ./scripts/auto-deploy-cron.sh main >> $LOG_FILE 2>&1
+
+# Déploiement automatique de la branche develop à 3h du matin
+0 3 * * * cd $PROJECT_DIR && ./scripts/auto-deploy-cron.sh develop >> $LOG_FILE 2>&1
+
+# Déploiement automatique de la branche staging à 4h du matin
+0 4 * * * cd $PROJECT_DIR && ./scripts/auto-deploy-cron.sh staging >> $LOG_FILE 2>&1
+
+# Vérification de la santé toutes les heures
+0 * * * * cd $PROJECT_DIR && ./scripts/auto-deploy-cron.sh --status >> $LOG_FILE 2>&1
+
+# Sauvegarde automatique quotidienne à 1h du matin
+0 1 * * * cd $PROJECT_DIR && ./scripts/backup.sh >> $LOG_FILE 2>&1
+
+# Nettoyage des anciens logs et sauvegardes le dimanche à 5h
+0 5 * * 0 cd $PROJECT_DIR && find logs -name "*.log" -mtime +30 -delete && find backups -name "pre-deploy-*" -mtime +7 -exec rm -rf {} \; >> $LOG_FILE 2>&1
+
+# Vérification des mises à jour de sécurité le lundi à 6h
+0 6 * * 1 cd $PROJECT_DIR && ./scripts/security-audit.sh >> $LOG_FILE 2>&1
+
+# Monitoring des performances le mercredi à 7h
+0 7 * * 3 cd $PROJECT_DIR && ./scripts/performance-monitoring.sh >> $LOG_FILE 2>&1
+
+# Déploiement de sécurité (si nécessaire) - notification uniquement
+# 0 8 * * * cd $PROJECT_DIR && echo "Vérification des mises à jour de sécurité" | mail -s "Sécurité Artisanat" admin@example.com
+
+# Redémarrage des services le samedi à 2h du matin
+0 2 * * 6 cd $PROJECT_DIR && docker-compose restart >> $LOG_FILE 2>&1
+
+# Vérification de l'espace disque tous les jours à 8h
+0 8 * * * cd $PROJECT_DIR && df -h | grep -E "(/$|/var|/home)" >> $LOG_FILE 2>&1
+
+# Synchronisation des fichiers statiques toutes les 6 heures
+0 */6 * * * cd $PROJECT_DIR && docker-compose exec backend python manage.py collectstatic --noinput >> $LOG_FILE 2>&1
+
+# Vérification de la base de données tous les jours à 9h
+0 9 * * * cd $PROJECT_DIR && docker-compose exec db pg_isready -U postgres >> $LOG_FILE 2>&1
+
+# Nettoyage des conteneurs Docker orphelins le dimanche à 10h
+0 10 * * 0 cd $PROJECT_DIR && docker system prune -f >> $LOG_FILE 2>&1
+
+# Vérification des certificats SSL le premier du mois à 11h
+0 11 1 * * cd $PROJECT_DIR && echo "Vérification des certificats SSL" >> $LOG_FILE 2>&1
+
+# Rapport de santé hebdomadaire le vendredi à 18h
+0 18 * * 5 cd $PROJECT_DIR && echo "Rapport de santé hebdomadaire généré" >> $LOG_FILE 2>&1

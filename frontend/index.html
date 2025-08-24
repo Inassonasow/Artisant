@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artisanat Sénégalais - Trésors Traditionnels du Sénégal 🇸🇳</title>
+    <meta name="description" content="Découvrez l'artisanat traditionnel sénégalais : tisserands, bijoutiers, sculpteurs, potiers. Authenticité, qualité et patrimoine culturel du Sénégal.">
+    <meta name="keywords" content="artisanat sénégalais, tisserands, bijoutiers, sculpteurs, potiers, sénégal, tradition, culture, pagne, masques, bijoux">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/dark.css">
+    <link rel="stylesheet" href="assets/css/senegal.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="header__brand">
+                <h1>🇸🇳 Artisanat Sénégalais</h1>
+            </a>
+            
+            <nav class="nav">
+                <ul class="nav__list">
+                    <li><a href="index.html" class="nav__link nav__link--active">Accueil</a></li>
+                    <li><a href="products.html" class="nav__link">Produits</a></li>
+                    <li><a href="artisans.html" class="nav__link">Artisans</a></li>
+                    <li><a href="contact.html" class="nav__link">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header__actions">
+                <button class="favorites-btn" id="favorites-btn">
+                    ❤️ Favoris
+                    <span class="favorites-count" id="favorites-count">0</span>
+                </button>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Changer le thème">
+                    🌙
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero__content">
+                    <h1 class="hero__title">
+                        Découvrez les <span class="hero__highlight">Trésors de l'Artisanat Sénégalais</span>
+                    </h1>
+                    <p class="hero__description">
+                        Plongez dans l'univers fascinant de l'artisanat traditionnel sénégalais. 
+                        Des tisserands de Thiès aux sculpteurs de Casamance, en passant par les bijoutiers de Saint-Louis, 
+                        découvrez des créations uniques qui perpétuent notre patrimoine culturel ancestral.
+                    </p>
+                    <div class="hero__actions">
+                        <a href="products.html" class="btn btn--primary">Voir nos Produits</a>
+                        <a href="artisans.html" class="btn btn--secondary">Rencontrer nos Artisans</a>
+                    </div>
+                </div>
+                
+                <div class="hero__image">
+                    <img src="assets/img/hero-artisanat-senegal.jpg" alt="Artisanat traditionnel sénégalais" class="hero__img">
+                </div>
+            </div>
+        </section>
+
+        <!-- Catégories d'Artisanat -->
+        <section class="categories">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Les 7 Traditions de l'Artisanat Sénégalais</h2>
+                    <p class="section-description">
+                        Chaque catégorie représente un savoir-faire ancestral transmis de génération en génération, 
+                        préservant ainsi notre riche patrimoine culturel.
+                    </p>
+                </div>
+                
+                <div class="categories__grid">
+                    <div class="category-card" data-category="tisserands">
+                        <div class="category-card__icon">🧵</div>
+                        <h3 class="category-card__title">Tisserands Traditionnels</h3>
+                        <p class="category-card__description">
+                            Les maîtres tisserands créent des pagnes, boubous et tissus colorés avec des motifs géométriques ancestraux. 
+                            Spécialité de Thiès et Saint-Louis.
+                        </p>
+                    </div>
+                    
+                    <div class="category-card" data-category="bijoutiers">
+                        <div class="category-card__icon">💍</div>
+                        <h3 class="category-card__title">Bijoutiers d'Excellence</h3>
+                        <p class="category-card__description">
+                            Créateurs de parures en or, argent et bronze avec des techniques ancestrales. 
+                            Le savoir-faire de Saint-Louis et Dakar.
+                        </p>
+                    </div>
+                    
+                    <div class="category-card" data-category="sculpteurs">
+                        <div class="category-card__icon">🗿</div>
+                        <h3 class="category-card__title">Sculpteurs Traditionnels</h3>
+                        <p class="category-card__description">
+                            Artisans des masques, statuettes et objets rituels en bois sacré. 
+                            L'âme spirituelle de la Casamance.
+                        </p>
+                    </div>
+                    
+                    <div class="category-card" data-category="potiers">
+                        <div class="category-card__icon">🏺</div>
+                        <h3 class="category-card__title">Potiers Ancestraux</h3>
+                        <p class="category-card__description">
+                            Façonneurs de vases, jarres et objets utilitaires en terre cuite selon des méthodes traditionnelles.
+                        </p>
+                    </div>
+                    
+                    <div class="category-card" data-category="cordonniers">
+                        <div class="category-card__icon">👞</div>
+                        <h3 class="category-card__title">Cordonniers de Qualité</h3>
+                        <p class="category-card__description">
+                            Créateurs de sandales traditionnelles, chaussures en cuir et accessoires en cuir tanné.
+                        </p>
+                    </div>
+                    
+                    <div class="category-card" data-category="charpentiers">
+                        <div class="category-card__icon">🪑</div>
+                        <h3 class="category-card__title">Charpentiers d'Art</h3>
+                        <p class="category-card__description">
+                            Bâtisseurs de meubles traditionnels, portes sculptées et éléments architecturaux en bois précieux.
+                        </p>
+                    </div>
+                    
+                    <div class="category-card" data-category="vanniers">
+                        <div class="category-card__icon">🧺</div>
+                        <h3 class="category-card__title">Vanniers Traditionnels</h3>
+                        <p class="category-card__description">
+                            Tresseurs de paniers, chapeaux et objets utilitaires avec des fibres naturelles locales.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Produits Vedettes -->
+        <section class="featured-products">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Nos Créations d'Exception</h2>
+                    <p class="section-description">
+                        Découvrez une sélection de nos plus belles pièces, créées par des artisans maîtres dans leur domaine.
+                    </p>
+                </div>
+                
+                <div class="products__grid products__grid--featured">
+                    <article class="product-card">
+                        <div class="product-card__image">
+                            <img src="assets/img/products/pagne-mandjak.jpg" alt="Pagne Traditionnel Mandjak" class="product-card__img">
+                        </div>
+                        <div class="product-card__content">
+                            <span class="product-card__category">Tisserands</span>
+                            <h3 class="product-card__title">Pagne Traditionnel Mandjak</h3>
+                            <p class="product-card__price">45 000 FCFA</p>
+                            <p class="product-card__description">
+                                Pagne aux motifs géométriques complexes, tissé à la main avec des fils de coton teints naturellement. 
+                                Chaque motif raconte une histoire ancestrale.
+                            </p>
+                            <div class="product-card__actions">
+                                <button class="product-card__btn product-card__btn--primary">Voir Détails</button>
+                                <button class="product-card__btn product-card__btn--secondary">Ajouter aux Favoris</button>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <article class="product-card">
+                        <div class="product-card__image">
+                            <img src="assets/img/products/bague-or.jpg" alt="Bague Traditionnelle en Or" class="product-card__img">
+                        </div>
+                        <div class="product-card__content">
+                            <span class="product-card__category">Bijoutiers</span>
+                            <h3 class="product-card__title">Bague Traditionnelle en Or</h3>
+                            <p class="product-card__price">125 000 FCFA</p>
+                            <p class="product-card__description">
+                                Bague en or 18 carats ornée de motifs géométriques ancestraux, créée selon les techniques traditionnelles.
+                            </p>
+                            <div class="product-card__actions">
+                                <button class="product-card__btn product-card__btn--primary">Voir Détails</button>
+                                <button class="product-card__btn product-card__btn--secondary">Ajouter aux Favoris</button>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <article class="product-card">
+                        <div class="product-card__image">
+                            <img src="assets/img/products/masque-diola.jpg" alt="Masque Traditionnel Diola" class="product-card__img">
+                        </div>
+                        <div class="product-card__content">
+                            <span class="product-card__category">Sculpteurs</span>
+                            <h3 class="product-card__title">Masque Traditionnel Diola</h3>
+                            <p class="product-card__price">85 000 FCFA</p>
+                            <p class="product-card__description">
+                                Masque sculpté dans du bois sacré, utilisé lors des cérémonies d'initiation. 
+                                Chaque détail est porteur de signification spirituelle.
+                            </p>
+                            <div class="product-card__actions">
+                                <button class="product-card__btn product-card__btn--primary">Voir Détails</button>
+                                <button class="product-card__btn product-card__btn--secondary">Ajouter aux Favoris</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                
+                <div class="section-footer">
+                    <a href="products.html" class="btn btn--outline">Voir Tous nos Produits</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Artisans Vedettes -->
+        <section class="featured-artisans">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Nos Maîtres Artisans</h2>
+                    <p class="section-description">
+                        Rencontrez les gardiens de nos traditions, des artisans passionnés qui perpétuent l'excellence de l'artisanat sénégalais.
+                    </p>
+                </div>
+                
+                <div class="artisans__grid">
+                    <article class="artisan-card">
+                        <img src="assets/img/artisans/mamadou-diallo.jpg" alt="Mamadou Diallo - Tisserand" class="artisan-card__avatar">
+                        <h3 class="artisan-card__name">Mamadou Diallo</h3>
+                        <span class="artisan-card__specialty">Maître Tisserand</span>
+                        <p class="artisan-card__location">📍 Thiès, Sénégal</p>
+                        <p class="artisan-card__description">
+                            Maître tisserand depuis 35 ans, Mamadou perpétue la tradition du tissage des pagnes colorés 
+                            avec des motifs géométriques ancestraux. Ses créations sont reconnues dans toute l'Afrique de l'Ouest.
+                        </p>
+                        <button class="artisan-card__contact">Contacter Mamadou</button>
+                    </article>
+                    
+                    <article class="artisan-card">
+                        <img src="assets/img/artisans/fatou-sall.jpg" alt="Fatou Sall - Bijoutière" class="artisan-card__avatar">
+                        <h3 class="artisan-card__name">Fatou Sall</h3>
+                        <span class="artisan-card__specialty">Maître Bijoutière</span>
+                        <p class="artisan-card__location">📍 Saint-Louis, Sénégal</p>
+                        <p class="artisan-card__description">
+                            Fatou crée des parures traditionnelles en or et argent avec des techniques ancestrales. 
+                            Elle maîtrise l'art du filigrane et de la gravure traditionnelle.
+                        </p>
+                        <button class="artisan-card__contact">Contacter Fatou</button>
+                    </article>
+                    
+                    <article class="artisan-card">
+                        <img src="assets/img/artisans/ibrahima-ndiaye.jpg" alt="Ibrahima Ndiaye - Sculpteur" class="artisan-card__avatar">
+                        <h3 class="artisan-card__name">Ibrahima Ndiaye</h3>
+                        <span class="artisan-card__specialty">Maître Sculpteur</span>
+                        <p class="artisan-card__location">📍 Casamance, Sénégal</p>
+                        <p class="artisan-card__description">
+                            Ibrahima crée des masques et des statuettes rituels inspirés des traditions animistes de la Casamance. 
+                            Ses œuvres sont recherchées par les collectionneurs du monde entier.
+                        </p>
+                        <button class="artisan-card__contact">Contacter Ibrahima</button>
+                    </article>
+                </div>
+                
+                <div class="section-footer">
+                    <a href="artisans.html" class="btn btn--outline">Découvrir Tous nos Artisans</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Valeurs et Traditions -->
+        <section class="values">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Nos Valeurs et Traditions</h2>
+                    <p class="section-description">
+                        L'artisanat sénégalais repose sur des valeurs ancestrales qui garantissent qualité, authenticité et préservation de notre patrimoine.
+                    </p>
+                </div>
+                
+                <div class="values__grid">
+                    <div class="value-item">
+                        <div class="value-icon">🏺</div>
+                        <h3>Transmission des Savoir-faire</h3>
+                        <p>Chaque technique est transmise de génération en génération, préservant ainsi l'authenticité de nos créations.</p>
+                    </div>
+                    
+                    <div class="value-item">
+                        <div class="value-icon">🌟</div>
+                        <h3>Qualité Artisanale</h3>
+                        <p>Nos artisans travaillent avec des matériaux nobles et des techniques ancestrales pour créer des pièces d'exception.</p>
+                    </div>
+                    
+                    <div class="value-item">
+                        <div class="value-icon">🌍</div>
+                        <h3>Patrimoine Culturel</h3>
+                        <p>Chaque création raconte une histoire, porte un symbole et perpétue notre riche héritage culturel sénégalais.</p>
+                    </div>
+                    
+                    <div class="value-item">
+                        <div class="value-icon">🤝</div>
+                        <h3>Commerce Équitable</h3>
+                        <p>Nous valorisons le travail de nos artisans en leur garantissant une rémunération juste et des conditions de travail dignes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Témoignages -->
+        <section class="testimonials">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Ce que disent nos Clients</h2>
+                    <p class="section-description">
+                        Découvrez les témoignages de ceux qui ont choisi l'authenticité de l'artisanat sénégalais.
+                    </p>
+                </div>
+                
+                <div class="testimonials__grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial__rating">⭐⭐⭐⭐⭐</div>
+                        <p class="testimonial__text">
+                            "Ce pagne est magnifique ! La qualité du tissage est exceptionnelle et les motifs sont d'une beauté rare. 
+                            Mamadou est un véritable artiste qui perpétue notre patrimoine culturel."
+                        </p>
+                        <div class="testimonial__author">
+                            <strong>Aissatou Diop</strong>
+                            <span>Dakar, Sénégal</span>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial__rating">⭐⭐⭐⭐⭐</div>
+                        <p class="testimonial__text">
+                            "J'ai offert cette bague à ma femme pour nos 20 ans de mariage. Elle est ravie ! 
+                            Le travail de Fatou est d'une finesse remarquable. Un vrai trésor de l'artisanat sénégalais."
+                        </p>
+                        <div class="testimonial__author">
+                            <strong>Pierre Dubois</strong>
+                            <span>Paris, France</span>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial__rating">⭐⭐⭐⭐⭐</div>
+                        <p class="testimonial__text">
+                            "Ce masque est une œuvre d'art exceptionnelle. Ibrahima a su capturer l'essence spirituelle de notre culture. 
+                            Il trône fièrement dans notre salon et suscite l'admiration de tous nos visiteurs."
+                        </p>
+                        <div class="testimonial__author">
+                            <strong>Mariama Ba</strong>
+                            <span>Thiès, Sénégal</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="cta">
+            <div class="container">
+                <h2>Prêt à Découvrir l'Artisanat Sénégalais ?</h2>
+                <p>Rejoignez-nous dans cette aventure culturelle et découvrez des créations uniques qui racontent l'histoire du Sénégal.</p>
+                <div class="cta__actions">
+                    <a href="products.html" class="btn btn--primary">Explorer nos Produits</a>
+                    <a href="contact.html" class="btn btn--secondary">Nous Contacter</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h3>Artisanat Sénégalais</h3>
+                    <p>Valoriser et préserver l'artisanat traditionnel sénégalais, transmettre notre patrimoine culturel aux générations futures.</p>
+                </div>
+                
+                <div class="footer__section">
+                    <h4>Nos Catégories</h4>
+                    <ul class="footer__links">
+                        <li><a href="products.html?category=tisserands">Tisserands</a></li>
+                        <li><a href="products.html?category=bijoutiers">Bijoutiers</a></li>
+                        <li><a href="products.html?category=sculpteurs">Sculpteurs</a></li>
+                        <li><a href="products.html?category=potiers">Potiers</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer__section">
+                    <h4>Informations</h4>
+                    <ul class="footer__links">
+                        <li><a href="about.html">À Propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="shipping.html">Livraison</a></li>
+                        <li><a href="returns.html">Retours</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer__section">
+                    <h4>Contact</h4>
+                    <ul class="footer__contact">
+                        <li>📍 Dakar, Sénégal</li>
+                        <li>📞 +221 33 123 45 67</li>
+                        <li>✉️ contact@artisanat-senegal.sn</li>
+                    </ul>
+                    
+                    <div class="footer__social">
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="WhatsApp">📱</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer__bottom">
+                <p>&copy; 2024 Artisanat Sénégalais. Tous droits réservés. | 🇸🇳 Fierté du Sénégal</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
+
+
+
+

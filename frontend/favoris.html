@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Favoris - Plateforme Artisanat Sénégalais</title>
+    <meta name="description" content="Retrouvez tous vos produits favoris et gérez votre collection personnelle d'artisanat sénégalais.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Mes Favoris - Artisanat Sénégalais">
+    <meta property="og:description" content="Votre collection personnelle de produits favoris">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://artisanat-senegal.com/favoris">
+    
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Mes Favoris - Artisanat Sénégalais",
+        "description": "Collection personnelle de produits favoris",
+        "url": "https://artisanat-senegal.com/favoris"
+    }
+    </script>
+    
+    <!-- Preload fonts -->
+    <link rel="preload" href="https://rsms.me/inter/inter.css" as="style">
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+    
+    <!-- Heroicons -->
+    <script src="https://unpkg.com/heroicons@2.0.18/24/outline/esm/index.js" type="module"></script>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/dark.css">
+    <link rel="stylesheet" href="assets/css/senegal.css">
+</head>
+<body>
+    <!-- Skip link -->
+    <a href="#main-content" class="skip-link">Passer au contenu principal</a>
+    
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="container">
+            <div class="header__content">
+                <a href="index.html" class="header__brand" aria-label="Retour à l'accueil">
+                    <h1>Artisanat Sénégalais</h1>
+                </a>
+                
+                <nav class="nav" role="navigation" aria-label="Navigation principale">
+                    <ul class="nav__list">
+                        <li><a href="index.html" class="nav__link">Accueil</a></li>
+                        <li><a href="products.html" class="nav__link">Produits</a></li>
+                        <li><a href="artisans.html" class="nav__link">Artisans</a></li>
+                        <li><a href="contact.html" class="nav__link">Contact</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header__actions">
+                    <button class="btn btn--ghost favorites-btn active" aria-label="Voir mes favoris" aria-current="page">
+                        <svg class="icon" aria-hidden="true">
+                            <use href="#heart"></use>
+                        </svg>
+                        <span class="favorites-count">0</span>
+                    </button>
+                    
+                    <button class="theme-toggle" aria-label="Basculer le thème">
+                        <svg class="icon icon--sun" aria-hidden="true">
+                            <use href="#sun"></use>
+                        </svg>
+                        <svg class="icon icon--moon" aria-hidden="true">
+                            <use href="#moon"></use>
+                        </svg>
+                    </button>
+                    
+                    <button class="burger-menu" aria-label="Menu mobile" aria-expanded="false">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main content -->
+    <main id="main-content" class="main" role="main">
+        <!-- Page header -->
+        <section class="page-header">
+            <div class="container">
+                <h1 class="page-title">Mes Favoris</h1>
+                <p class="page-description">Retrouvez tous vos produits favoris et gérez votre collection personnelle</p>
+            </div>
+        </section>
+        
+        <!-- Favorites management -->
+        <section class="favorites-management">
+            <div class="container">
+                <div class="favorites__header">
+                    <div class="favorites__info">
+                        <span id="favorites-count" class="favorites-count">0 produit(s) favori(s)</span>
+                    </div>
+                    
+                    <div class="favorites__actions">
+                        <button class="btn btn--outline" id="export-favorites">
+                            <svg class="icon" aria-hidden="true">
+                                <use href="#arrow-down-tray"></use>
+                            </svg>
+                            Exporter
+                        </button>
+                        
+                        <button class="btn btn--outline" id="import-favorites">
+                            <svg class="icon" aria-hidden="true">
+                                <use href="#arrow-up-tray"></use>
+                            </svg>
+                            Importer
+                        </button>
+                        
+                        <button class="btn btn--danger" id="clear-all-favorites">
+                            <svg class="icon" aria-hidden="true">
+                                <use href="#trash"></use>
+                            </svg>
+                            Tout effacer
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Import input (hidden) -->
+                <input type="file" id="import-input" accept=".json" style="display: none;">
+                
+                <!-- Empty state -->
+                <div id="empty-favorites" class="empty-state">
+                    <svg class="icon icon--empty" aria-hidden="true">
+                        <use href="#heart"></use>
+                    </svg>
+                    <h3>Vous n'avez pas encore de favoris</h3>
+                    <p>Parcourez notre catalogue et ajoutez des produits à vos favoris pour les retrouver ici</p>
+                    <a href="products.html" class="btn btn--primary">Découvrir nos produits</a>
+                </div>
+                
+                <!-- Favorites grid -->
+                <div id="favorites-grid" class="favorites__grid" style="display: none;">
+                    <!-- Favorites will be populated by JavaScript -->
+                </div>
+                
+                <!-- Favorites list view -->
+                <div id="favorites-list" class="favorites__list" style="display: none;">
+                    <!-- List view will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- Favorites statistics -->
+        <section class="favorites-stats">
+            <div class="container">
+                <h2>Statistiques de vos favoris</h2>
+                
+                <div class="stats__grid">
+                    <div class="stat-card">
+                        <div class="stat-card__icon">
+                            <svg class="icon" aria-hidden="true">
+                                <use href="#heart"></use>
+                            </svg>
+                        </div>
+                        <div class="stat-card__content">
+                            <h3>Total des favoris</h3>
+                            <p class="stat-card__value" id="total-favorites">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card__icon">
+                            <svg class="icon" aria-hidden="true">
+                                <use href="#tag"></use>
+                            </svg>
+                        </div>
+                        <div class="stat-card__content">
+                            <h3>Catégories</h3>
+                            <p class="stat-card__value" id="favorites-categories">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card__icon">
+                            <svg class="icon" aria-hidden="true">
+                                <use href="#user"></use>
+                            </svg>
+                        </div>
+                        <div class="stat-card__content">
+                            <h3>Artisans</h3>
+                            <p class="stat-card__value" id="favorites-artisans">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-card__icon">
+                            <svg class="icon" aria-hidden="true">
+                                <use href="#currency-dollar"></use>
+                            </svg>
+                        </div>
+                        <div class="stat-card__content">
+                            <h3>Valeur totale</h3>
+                            <p class="stat-card__value" id="favorites-value">0 FCFA</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Recommendations -->
+        <section class="recommendations">
+            <div class="container">
+                <h2>Produits recommandés</h2>
+                <p>Découvrez d'autres produits qui pourraient vous intéresser</p>
+                
+                <div class="products__grid" id="recommendations-grid">
+                    <!-- Recommendations will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h3>Artisanat Sénégalais</h3>
+                    <p>Valoriser et promouvoir l'excellence de l'artisanat traditionnel sénégalais</p>
+                </div>
+                
+                <div class="footer__section">
+                    <h4>Navigation</h4>
+                    <ul class="footer__links">
+                                                 <li><a href="index.html">Accueil</a></li>
+                        <li><a href="products.html">Produits</a></li>
+                        <li><a href="artisans.html">Artisans</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer__section">
+                    <h4>Contact</h4>
+                    <ul class="footer__contact">
+                        <li>📧 contact@artisanat-senegal.com</li>
+                        <li>📱 +221 77 123 45 67</li>
+                        <li>📍 Dakar, Sénégal</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer__bottom">
+                <p>&copy; 2024 Artisanat Sénégalais. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script type="module" src="assets/js/main.js"></script>
+    <script type="module" src="assets/js/pages/favoris.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,15 @@
+# Images des Produits
+# Ce fichier est un placeholder en attendant les vraies images
+# 
+# Images référencées dans le code :
+# - pagne-mandjak.jpg
+# - bague-or.jpg  
+# - masque-diola.jpg
+# - boubou-traditionnel.jpg
+# - panier-traditionnel.jpg
+# - sandales-traditionnelles.jpg
+# - vase-traditionnel.jpg
+# - porte-sculptee.jpg
+#
+# Pour remplacer ces placeholders, ajoutez vos vraies images
+# avec les mêmes noms de fichiers

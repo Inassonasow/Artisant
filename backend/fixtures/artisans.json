@@ -1,0 +1,96 @@
+[
+  {
+    "model": "apps.core.artisan",
+    "pk": 1,
+    "fields": {
+      "name": "Mamadou Diallo",
+      "email": "mamadou.diallo@email.com",
+      "phone": "+221 77 123 45 67",
+      "bio": "Maître bijoutier traditionnel avec 25 ans d'expérience dans l'art du filigrane",
+      "region": "DAKAR",
+      "latitude": "14.7167",
+      "longitude": "-17.4677",
+      "social_links": {
+        "facebook": "https://facebook.com/mamadou.diallo",
+        "instagram": "https://instagram.com/mamadou_diallo_art"
+      },
+      "specialties": [1],
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "apps.core.artisan",
+    "pk": 2,
+    "fields": {
+      "name": "Fatou Sall",
+      "email": "fatou.sall@email.com",
+      "phone": "+221 76 234 56 78",
+      "bio": "Artisane textile spécialisée dans la confection de boubous traditionnels",
+      "region": "SAINT_LOUIS",
+      "latitude": "16.0333",
+      "longitude": "-16.5000",
+      "social_links": {
+        "instagram": "https://instagram.com/fatou_sall_textiles"
+      },
+      "specialties": [2],
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "apps.core.artisan",
+    "pk": 3,
+    "fields": {
+      "name": "Ousmane Ba",
+      "email": "ousmane.ba@email.com",
+      "phone": "+221 75 345 67 89",
+      "bio": "Sculpteur sur bois renommé, créateur de masques et statuettes traditionnelles",
+      "region": "THIES",
+      "latitude": "14.7833",
+      "longitude": "-16.9333",
+      "social_links": {
+        "facebook": "https://facebook.com/ousmane.ba",
+        "website": "https://ousmane-ba-sculpture.com"
+      },
+      "specialties": [4],
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "apps.core.artisan",
+    "pk": 4,
+    "fields": {
+      "name": "Aissatou Diop",
+      "email": "aissatou.diop@email.com",
+      "phone": "+221 78 456 78 90",
+      "bio": "Potière traditionnelle, spécialiste de la céramique utilitaire et décorative",
+      "region": "KAOLACK",
+      "latitude": "14.1500",
+      "longitude": "-16.0833",
+      "social_links": {},
+      "specialties": [3],
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "apps.core.artisan",
+    "pk": 5,
+    "fields": {
+      "name": "Ibrahima Ndiaye",
+      "email": "ibrahima.ndiaye@email.com",
+      "phone": "+221 77 567 89 01",
+      "bio": "Maroquinier traditionnel, créateur de sacs et sandales en cuir de qualité",
+      "region": "ZIGUINCHOR",
+      "latitude": "12.5833",
+      "longitude": "-16.2667",
+      "social_links": {
+        "website": "https://ibrahima-ndiaye-cuir.com"
+      },
+      "specialties": [5],
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  }
+]
+
+
+
+

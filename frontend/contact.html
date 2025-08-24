@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Plateforme Artisanat Sénégalais</title>
+    <meta name="description" content="Contactez-nous pour toute question sur nos produits artisanaux ou pour passer une commande.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Contact - Artisanat Sénégalais">
+    <meta property="og:description" content="Contactez-nous pour vos questions et commandes">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://artisanat-senegal.com/contact">
+    
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        "name": "Contact Artisanat Sénégalais",
+        "description": "Page de contact pour questions et commandes",
+        "url": "https://artisanat-senegal.com/contact"
+    }
+    </script>
+    
+    <!-- Preload fonts -->
+    <link rel="preload" href="https://rsms.me/inter/inter.css" as="style">
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+    
+    <!-- Heroicons -->
+    <script src="https://unpkg.com/heroicons@2.0.18/24/outline/esm/index.js" type="module"></script>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/dark.css">
+    <link rel="stylesheet" href="assets/css/senegal.css">
+</head>
+<body>
+    <!-- Skip link -->
+    <a href="#main-content" class="skip-link">Passer au contenu principal</a>
+    
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="container">
+            <div class="header__content">
+                <a href="index.html" class="header__brand" aria-label="Retour à l'accueil">
+                    <h1>Artisanat Sénégalais</h1>
+                </a>
+                
+                <nav class="nav" role="navigation" aria-label="Navigation principale">
+                    <ul class="nav__list">
+                        <li><a href="index.html" class="nav__link">Accueil</a></li>
+                        <li><a href="products.html" class="nav__link">Produits</a></li>
+                        <li><a href="artisans.html" class="nav__link">Artisans</a></li>
+                        <li><a href="contact.html" class="nav__link nav__link--active" aria-current="page">Contact</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header__actions">
+                    <button class="btn btn--ghost favorites-btn" aria-label="Voir mes favoris">
+                        <svg class="icon" aria-hidden="true">
+                            <use href="#heart"></use>
+                        </svg>
+                        <span class="favorites-count">0</span>
+                    </button>
+                    
+                    <button class="theme-toggle" aria-label="Basculer le thème">
+                        <svg class="icon icon--sun" aria-hidden="true">
+                            <use href="#sun"></use>
+                        </svg>
+                        <svg class="icon icon--moon" aria-hidden="true">
+                            <use href="#moon"></use>
+                        </svg>
+                    </button>
+                    
+                    <button class="burger-menu" aria-label="Menu mobile" aria-expanded="false">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main content -->
+    <main id="main-content" class="main" role="main">
+        <!-- Page header -->
+        <section class="page-header">
+            <div class="container">
+                <h1 class="page-title">Contactez-nous</h1>
+                <p class="page-description">Nous sommes là pour répondre à toutes vos questions et vous accompagner dans vos commandes</p>
+            </div>
+        </section>
+        
+        <!-- Contact content -->
+        <section class="contact-section">
+            <div class="container">
+                <div class="contact__content">
+                    <!-- Contact form -->
+                    <div class="contact__form">
+                        <h2>Formulaire de contact</h2>
+                        <p>Remplissez ce formulaire pour nous contacter ou demander un devis</p>
+                        
+                        <form id="contact-form" class="form" novalidate>
+                            <div class="form__row">
+                                <div class="form__group">
+                                    <label for="name" class="form__label">Nom complet *</label>
+                                    <input type="text" id="name" name="name" class="form__input" required>
+                                </div>
+                                
+                                <div class="form__group">
+                                    <label for="email" class="form__label">Email *</label>
+                                    <input type="email" id="email" name="email" class="form__input" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form__row">
+                                <div class="form__group">
+                                    <label for="phone" class="form__label">Téléphone</label>
+                                    <input type="tel" id="phone" name="phone" class="form__input">
+                                </div>
+                                
+                                <div class="form__group">
+                                    <label for="subject" class="form__label">Sujet *</label>
+                                    <select id="subject" name="subject" class="form__select" required>
+                                        <option value="">Choisir un sujet</option>
+                                        <option value="question">Question générale</option>
+                                        <option value="order">Demande de commande</option>
+                                        <option value="custom">Commande personnalisée</option>
+                                        <option value="partnership">Partenariat</option>
+                                        <option value="other">Autre</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form__group">
+                                <label for="message" class="form__label">Message *</label>
+                                <textarea id="message" name="message" class="form__textarea" rows="6" required placeholder="Décrivez votre demande en détail..."></textarea>
+                            </div>
+                            
+                            <div class="form__actions">
+                                <button type="submit" class="btn btn--primary">Envoyer le message</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Contact info -->
+                    <div class="contact__info">
+                        <h2>Informations de contact</h2>
+                        
+                        <div class="contact__details">
+                            <div class="contact__item">
+                                <div class="contact__icon">
+                                    <svg class="icon" aria-hidden="true">
+                                        <use href="#map-pin"></use>
+                                    </svg>
+                                </div>
+                                <div class="contact__text">
+                                    <h3>Adresse</h3>
+                                    <p>123 Avenue Léopold Sédar Senghor<br>Dakar, Sénégal</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact__item">
+                                <div class="contact__icon">
+                                    <svg class="icon" aria-hidden="true">
+                                        <use href="#phone"></use>
+                                    </svg>
+                                </div>
+                                <div class="contact__text">
+                                    <h3>Téléphone</h3>
+                                    <p>+221 77 123 45 67</p>
+                                    <p>+221 33 987 65 43</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact__item">
+                                <div class="contact__icon">
+                                    <svg class="icon" aria-hidden="true">
+                                        <use href="#envelope"></use>
+                                    </svg>
+                                </div>
+                                <div class="contact__text">
+                                    <h3>Email</h3>
+                                    <p>contact@artisanat-senegal.com</p>
+                                    <p>commandes@artisanat-senegal.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact__item">
+                                <div class="contact__icon">
+                                    <svg class="icon" aria-hidden="true">
+                                        <use href="#clock"></use>
+                                    </svg>
+                                </div>
+                                <div class="contact__text">
+                                    <h3>Horaires d'ouverture</h3>
+                                    <p>Lundi - Vendredi : 8h00 - 18h00</p>
+                                    <p>Samedi : 9h00 - 16h00</p>
+                                    <p>Dimanche : Fermé</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h3>Artisanat Sénégalais</h3>
+                    <p>Valoriser et promouvoir l'excellence de l'artisanat traditionnel sénégalais</p>
+                </div>
+                
+                <div class="footer__section">
+                    <h4>Navigation</h4>
+                    <ul class="footer__links">
+                                                 <li><a href="index.html">Accueil</a></li>
+                        <li><a href="products.html">Produits</a></li>
+                        <li><a href="artisans.html">Artisans</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer__section">
+                    <h4>Contact</h4>
+                    <ul class="footer__contact">
+                        <li>📧 contact@artisanat-senegal.com</li>
+                        <li>📱 +221 77 123 45 67</li>
+                        <li>📍 Dakar, Sénégal</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer__bottom">
+                <p>&copy; 2024 Artisanat Sénégalais. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script type="module" src="assets/js/main.js"></script>
+    <script type="module" src="assets/js/pages/contact.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,527 @@
+# Configuration de l'environnement de production pour Artisanat Sénégalais
+# Copiez ce fichier vers .env.production et modifiez les valeurs selon votre environnement
+
+# =============================================================================
+# ENVIRONNEMENT
+# =============================================================================
+NODE_ENV=production
+DJANGO_SETTINGS_MODULE=artisanat_api.production_settings
+DEBUG=False
+ENVIRONMENT=production
+
+# =============================================================================
+# DJANGO
+# =============================================================================
+# Générer une nouvelle clé secrète: python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+SECRET_KEY=your-super-secret-key-here-change-this-immediately
+ALLOWED_HOSTS=artisanat-senegal.com,www.artisanat-senegal.com,localhost,127.0.0.1
+CSRF_TRUSTED_ORIGINS=https://artisanat-senegal.com,https://www.artisanat-senegal.com
+
+# =============================================================================
+# BASE DE DONNÉES
+# =============================================================================
+DB_NAME=artisanat_prod
+DB_USER=artisanat_user
+DB_PASSWORD=your-strong-database-password
+DB_HOST=localhost
+DB_PORT=5432
+
+# =============================================================================
+# REDIS
+# =============================================================================
+REDIS_URL=redis://localhost:6379/0
+REDIS_HOST=localhost
+REDIS_PORT=6379
+REDIS_DB=0
+REDIS_PASSWORD=
+
+# =============================================================================
+# CORS
+# =============================================================================
+CORS_ALLOWED_ORIGINS=https://artisanat-senegal.com,https://www.artisanat-senegal.com
+CORS_ALLOW_CREDENTIALS=True
+
+# =============================================================================
+# EMAIL
+# =============================================================================
+EMAIL_BACKEND=smtp
+EMAIL_HOST=smtp.gmail.com
+EMAIL_PORT=587
+EMAIL_USE_TLS=True
+EMAIL_HOST_USER=contact@artisanat-senegal.com
+EMAIL_HOST_PASSWORD=your-email-app-password
+DEFAULT_FROM_EMAIL=contact@artisanat-senegal.com
+
+# =============================================================================
+# FICHIERS MÉDIA ET STATIQUES
+# =============================================================================
+MEDIA_ROOT=/var/www/artisanat/media
+STATIC_ROOT=/var/www/artisanat/static
+MEDIA_URL=/media/
+STATIC_URL=/static/
+
+# =============================================================================
+# SÉCURITÉ
+# =============================================================================
+SECURE_SSL_REDIRECT=True
+SECURE_HSTS_SECONDS=31536000
+SECURE_HSTS_INCLUDE_SUBDOMAINS=True
+SECURE_HSTS_PRELOAD=True
+SECURE_CONTENT_TYPE_NOSNIFF=True
+SECURE_BROWSER_XSS_FILTER=True
+SECURE_REFERRER_POLICY=strict-origin-when-cross-origin
+SESSION_COOKIE_SECURE=True
+CSRF_COOKIE_SECURE=True
+X_FRAME_OPTIONS=DENY
+
+# =============================================================================
+# LOGGING
+# =============================================================================
+LOG_LEVEL=INFO
+LOG_FILE=/var/log/artisanat/production.log
+LOG_MAX_SIZE=100MB
+LOG_BACKUP_COUNT=30
+
+# =============================================================================
+# CACHE
+# =============================================================================
+CACHE_BACKEND=redis
+CACHE_LOCATION=redis://localhost:6379/1
+CACHE_TIMEOUT=300
+
+# =============================================================================
+# SESSION
+# =============================================================================
+SESSION_ENGINE=redis
+SESSION_REDIS=redis://localhost:6379/2
+
+# =============================================================================
+# PERFORMANCE
+# =============================================================================
+COMPRESS_ENABLED=True
+COMPRESS_OFFLINE=True
+COMPRESS_CSS_FILTERS=['compressor.filters.css_default.CssAbsoluteFilter', 'compressor.filters.cssmin.rCSSMinFilter']
+COMPRESS_JS_FILTERS=['compressor.filters.jsmin.JSMinFilter']
+
+# =============================================================================
+# MONITORING
+# =============================================================================
+SENTRY_DSN=your-sentry-dsn-here
+NEW_RELIC_LICENSE_KEY=your-new-relic-license-key
+NEW_RELIC_APP_NAME=Artisanat Senegal
+
+# =============================================================================
+# ANALYTICS
+# =============================================================================
+GOOGLE_ANALYTICS_ID=GA-XXXXXXXXX-X
+GOOGLE_TAG_MANAGER_ID=GTM-XXXXXXX
+
+# =============================================================================
+# PAIEMENT (si applicable)
+# =============================================================================
+STRIPE_PUBLIC_KEY=pk_test_your-stripe-public-key
+STRIPE_SECRET_KEY=sk_test_your-stripe-secret-key
+STRIPE_WEBHOOK_SECRET=whsec_your-webhook-secret
+
+# =============================================================================
+# CDN
+# =============================================================================
+CDN_URL=https://cdn.artisanat-senegal.com
+AWS_ACCESS_KEY_ID=your-aws-access-key
+AWS_SECRET_ACCESS_KEY=your-aws-secret-key
+AWS_STORAGE_BUCKET_NAME=artisanat-senegal-assets
+AWS_S3_REGION_NAME=us-east-1
+AWS_S3_CUSTOM_DOMAIN=cdn.artisanat-senegal.com
+
+# =============================================================================
+# BACKUP
+# =============================================================================
+BACKUP_ENABLED=True
+BACKUP_RETENTION_DAYS=30
+BACKUP_S3_BUCKET=artisanat-senegal-backups
+BACKUP_NOTIFICATION_EMAIL=admin@artisanat-senegal.com
+
+# =============================================================================
+# NOTIFICATIONS
+# =============================================================================
+SLACK_WEBHOOK_URL=https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK
+TELEGRAM_BOT_TOKEN=your-telegram-bot-token
+TELEGRAM_CHAT_ID=your-telegram-chat-id
+
+# =============================================================================
+# MAINTENANCE
+# =============================================================================
+MAINTENANCE_MODE=False
+MAINTENANCE_MESSAGE=Site en maintenance. Merci de votre patience.
+MAINTENANCE_ALLOWED_IPS=127.0.0.1,::1
+
+# =============================================================================
+# RATE LIMITING
+# =============================================================================
+RATE_LIMIT_ENABLED=True
+RATE_LIMIT_REQUESTS=100
+RATE_LIMIT_WINDOW=3600
+
+# =============================================================================
+# API
+# =============================================================================
+API_RATE_LIMIT=1000
+API_RATE_LIMIT_WINDOW=3600
+API_THROTTLE_RATES=anon=100/hour,user=1000/hour
+
+# =============================================================================
+# FRONTEND
+# =============================================================================
+FRONTEND_URL=https://artisanat-senegal.com
+API_URL=https://artisanat-senegal.com/api
+PWA_ENABLED=True
+SERVICE_WORKER_ENABLED=True
+
+# =============================================================================
+# DOCKER
+# =============================================================================
+DOCKER_REGISTRY=your-registry.com
+DOCKER_IMAGE_TAG=latest
+DOCKER_COMPOSE_PROJECT_NAME=artisanat-prod
+
+# =============================================================================
+# NGINX
+# =============================================================================
+NGINX_WORKER_PROCESSES=auto
+NGINX_WORKER_CONNECTIONS=1024
+NGINX_KEEPALIVE_TIMEOUT=65
+NGINX_CLIENT_MAX_BODY_SIZE=100M
+
+# =============================================================================
+# SSL/TLS
+# =============================================================================
+SSL_CERTIFICATE_PATH=/etc/letsencrypt/live/artisanat-senegal.com/fullchain.pem
+SSL_PRIVATE_KEY_PATH=/etc/letsencrypt/live/artisanat-senegal.com/privkey.pem
+SSL_PROTOCOLS=TLSv1.2 TLSv1.3
+SSL_CIPHERS=ECDHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-RSA-AES128-SHA256:ECDHE-RSA-AES256-SHA384
+
+# =============================================================================
+# FIREWALL
+# =============================================================================
+FIREWALL_ENABLED=True
+FIREWALL_ALLOWED_PORTS=22,80,443,8000,3000
+FIREWALL_ALLOWED_IPS=0.0.0.0/0
+
+# =============================================================================
+# MONITORING ET ALERTES
+# =============================================================================
+PROMETHEUS_ENABLED=True
+GRAFANA_ENABLED=True
+ALERTMANAGER_ENABLED=True
+UPTIME_ROBOT_ENABLED=True
+UPTIME_ROBOT_API_KEY=your-uptime-robot-api-key
+
+# =============================================================================
+# SAUVEGARDE EXTERNE
+# =============================================================================
+EXTERNAL_BACKUP_ENABLED=True
+EXTERNAL_BACKUP_PROVIDER=aws
+EXTERNAL_BACKUP_S3_BUCKET=artisanat-senegal-external-backups
+EXTERNAL_BACKUP_RETENTION_DAYS=90
+
+# =============================================================================
+# RÉPLICATION
+# =============================================================================
+REPLICATION_ENABLED=False
+REPLICA_DB_HOST=replica.artisanat-senegal.com
+REPLICA_DB_PORT=5432
+REPLICA_DB_NAME=artisanat_replica
+REPLICA_DB_USER=replica_user
+REPLICA_DB_PASSWORD=replica-password
+
+# =============================================================================
+# LOAD BALANCER
+# =============================================================================
+LOAD_BALANCER_ENABLED=False
+LOAD_BALANCER_BACKEND_SERVERS=server1.artisanat-senegal.com:8000,server2.artisanat-senegal.com:8000
+LOAD_BALANCER_HEALTH_CHECK_URL=/api/health/
+
+# =============================================================================
+# VERSIONS
+# =============================================================================
+DJANGO_VERSION=4.2.7
+NODE_VERSION=18
+PYTHON_VERSION=3.11
+POSTGRES_VERSION=15
+REDIS_VERSION=7
+
+# =============================================================================
+# FONCTIONNALITÉS
+# =============================================================================
+FEATURE_FLAGS_ENABLED=True
+FEATURE_MAINTENANCE_MODE=False
+FEATURE_BETA_FEATURES=False
+FEATURE_ANALYTICS=True
+FEATURE_NOTIFICATIONS=True
+FEATURE_SOCIAL_LOGIN=False
+FEATURE_PAYMENT=False
+FEATURE_MULTILINGUAL=True
+FEATURE_DARK_MODE=True
+FEATURE_OFFLINE_MODE=True
+
+# =============================================================================
+# LIMITES
+# =============================================================================
+MAX_UPLOAD_SIZE=10MB
+MAX_PRODUCT_IMAGES=5
+MAX_ARTISAN_PRODUCTS=100
+MAX_TESTIMONIALS_PER_PRODUCT=50
+MAX_FAVORITES_PER_USER=100
+
+# =============================================================================
+# CACHE TTL (Time To Live)
+# =============================================================================
+CACHE_TTL_CATEGORIES=3600
+CACHE_TTL_PRODUCTS=1800
+CACHE_TTL_ARTISANS=3600
+CACHE_TTL_SEARCH_RESULTS=900
+CACHE_TTL_STATIC_FILES=86400
+
+# =============================================================================
+# SÉCURITÉ SUPPLÉMENTAIRE
+# =============================================================================
+SECURITY_HEADERS_ENABLED=True
+CONTENT_SECURITY_POLICY="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.artisanat-senegal.com;"
+X_CONTENT_TYPE_OPTIONS=nosniff
+X_FRAME_OPTIONS=DENY
+X_XSS_PROTECTION=1; mode=block
+REFERRER_POLICY=strict-origin-when-cross-origin
+PERMISSIONS_POLICY="geolocation=(), microphone=(), camera=()"
+
+# =============================================================================
+# NOTIFICATIONS DE SÉCURITÉ
+# =============================================================================
+SECURITY_NOTIFICATIONS_ENABLED=True
+SECURITY_ADMIN_EMAIL=security@artisanat-senegal.com
+SECURITY_SLACK_CHANNEL=#security-alerts
+SECURITY_TELEGRAM_CHANNEL=@security_alerts
+
+# =============================================================================
+# MÉTRIQUES ET ANALYTES
+# =============================================================================
+METRICS_COLLECTION_ENABLED=True
+METRICS_RETENTION_DAYS=90
+METRICS_AGGREGATION_INTERVAL=1h
+METRICS_EXPORT_FORMAT=prometheus
+METRICS_EXPORT_INTERVAL=15s
+
+# =============================================================================
+# JOURNALISATION AVANCÉE
+# =============================================================================
+LOG_STRUCTURED=True
+LOG_JSON_FORMAT=True
+LOG_CORRELATION_ID=True
+LOG_USER_CONTEXT=True
+LOG_PERFORMANCE_METRICS=True
+LOG_SQL_QUERIES=False
+LOG_SLOW_QUERIES=True
+LOG_SLOW_QUERY_THRESHOLD=1000ms
+
+# =============================================================================
+# OPTIMISATIONS
+# =============================================================================
+OPTIMIZE_IMAGES=True
+OPTIMIZE_CSS=True
+OPTIMIZE_JS=True
+OPTIMIZE_HTML=True
+MINIFY_ASSETS=True
+COMPRESS_RESPONSES=True
+ENABLE_GZIP=True
+ENABLE_BROTLI=True
+
+# =============================================================================
+# RÉSEAU
+# =============================================================================
+NETWORK_TIMEOUT=30
+NETWORK_RETRY_ATTEMPTS=3
+NETWORK_CONNECTION_POOL_SIZE=20
+NETWORK_KEEPALIVE=True
+NETWORK_KEEPALIVE_TIMEOUT=60
+
+# =============================================================================
+# BASE DE DONNÉES AVANCÉE
+# =============================================================================
+DB_CONNECTION_POOL_SIZE=20
+DB_CONNECTION_MAX_AGE=600
+DB_CONNECTION_TIMEOUT=20
+DB_QUERY_TIMEOUT=30
+DB_STATEMENT_TIMEOUT=30000
+DB_IDLE_IN_TRANSACTION_SESSION_TIMEOUT=30000
+
+# =============================================================================
+# REDIS AVANCÉ
+# =============================================================================
+REDIS_CONNECTION_POOL_SIZE=20
+REDIS_CONNECTION_TIMEOUT=5
+REDIS_READ_TIMEOUT=5
+REDIS_WRITE_TIMEOUT=5
+REDIS_MAX_CONNECTIONS=100
+REDIS_RETRY_ON_TIMEOUT=True
+
+# =============================================================================
+# TÂCHES ASYNCHRONES
+# =============================================================================
+CELERY_ENABLED=True
+CELERY_BROKER_URL=redis://localhost:6379/3
+CELERY_RESULT_BACKEND=redis://localhost:6379/4
+CELERY_WORKER_CONCURRENCY=4
+CELERY_TASK_TIME_LIMIT=3600
+CELERY_TASK_SOFT_TIME_LIMIT=3000
+CELERY_WORKER_MAX_TASKS_PER_CHILD=1000
+
+# =============================================================================
+# PLANIFICATION DES TÂCHES
+# =============================================================================
+CRON_ENABLED=True
+CRON_BACKUP_SCHEDULE="0 2 * * *"
+CRON_CLEANUP_SCHEDULE="0 3 * * 0"
+CRON_MONITORING_SCHEDULE="*/5 * * * *"
+CRON_HEALTH_CHECK_SCHEDULE="*/15 * * * *"
+
+# =============================================================================
+# SANTÉ DE L'APPLICATION
+# =============================================================================
+HEALTH_CHECK_ENABLED=True
+HEALTH_CHECK_ENDPOINT=/api/health/
+HEALTH_CHECK_TIMEOUT=30
+HEALTH_CHECK_INTERVAL=60
+HEALTH_CHECK_RETRY_ATTEMPTS=3
+HEALTH_CHECK_FAILURE_THRESHOLD=3
+
+# =============================================================================
+# ALERTES ET NOTIFICATIONS
+# =============================================================================
+ALERTS_ENABLED=True
+ALERTS_EMAIL=True
+ALERTS_SLACK=True
+ALERTS_TELEGRAM=True
+ALERTS_WEBHOOK=True
+ALERTS_WEBHOOK_URL=https://your-webhook-url.com/alerts
+
+# =============================================================================
+# RÉCUPÉRATION APRÈS SINISTRE
+# =============================================================================
+DISASTER_RECOVERY_ENABLED=True
+DR_BACKUP_LOCATION=offsite
+DR_RECOVERY_TIME_OBJECTIVE=4h
+DR_RECOVERY_POINT_OBJECTIVE=1h
+DR_AUTOMATED_RECOVERY=True
+DR_NOTIFICATION_CHANNELS=email,slack,telegram
+
+# =============================================================================
+# CONFORMITÉ ET AUDIT
+# =============================================================================
+COMPLIANCE_GDPR=True
+COMPLIANCE_CCPA=False
+COMPLIANCE_SOC2=False
+AUDIT_LOGGING_ENABLED=True
+AUDIT_LOG_RETENTION_DAYS=2555
+AUDIT_LOG_ENCRYPTION=True
+
+# =============================================================================
+# TESTS ET QUALITÉ
+# =============================================================================
+TEST_COVERAGE_THRESHOLD=80
+TEST_TIMEOUT=300
+TEST_PARALLEL=True
+TEST_RETRY_FAILED=True
+QUALITY_GATES_ENABLED=True
+QUALITY_MIN_SCORE=8.0
+
+# =============================================================================
+# DÉPLOIEMENT
+# =============================================================================
+DEPLOYMENT_STRATEGY=blue-green
+DEPLOYMENT_ROLLBACK_ENABLED=True
+DEPLOYMENT_HEALTH_CHECK_ENABLED=True
+DEPLOYMENT_NOTIFICATIONS_ENABLED=True
+DEPLOYMENT_APPROVAL_REQUIRED=True
+DEPLOYMENT_APPROVERS=admin@artisanat-senegal.com,tech-lead@artisanat-senegal.com
+
+# =============================================================================
+# VERSIONS MINIMALES
+# =============================================================================
+MIN_DJANGO_VERSION=4.2.0
+MIN_PYTHON_VERSION=3.9
+MIN_NODE_VERSION=16
+MIN_POSTGRES_VERSION=13
+MIN_REDIS_VERSION=6
+
+# =============================================================================
+# FONCTIONNALITÉS EXPÉRIMENTALES
+# =============================================================================
+EXPERIMENTAL_FEATURES_ENABLED=False
+EXPERIMENTAL_AI_RECOMMENDATIONS=False
+EXPERIMENTAL_VIRTUAL_TOURS=False
+EXPERIMENTAL_AR_VIEWER=False
+EXPERIMENTAL_BLOCKCHAIN_VERIFICATION=False
+
+# =============================================================================
+# INTÉGRATIONS TIERS
+# =============================================================================
+THIRD_PARTY_INTEGRATIONS_ENABLED=True
+GOOGLE_MAPS_API_KEY=your-google-maps-api-key
+FACEBOOK_APP_ID=your-facebook-app-id
+TWITTER_API_KEY=your-twitter-api-key
+INSTAGRAM_ACCESS_TOKEN=your-instagram-access-token
+LINKEDIN_CLIENT_ID=your-linkedin-client-id
+
+# =============================================================================
+# LOCALISATION ET INTERNATIONALISATION
+# =============================================================================
+DEFAULT_LANGUAGE=fr
+SUPPORTED_LANGUAGES=fr,en,wo
+TIME_ZONE=Africa/Dakar
+DATE_FORMAT=d/m/Y
+TIME_FORMAT=H:i
+CURRENCY=XOF
+CURRENCY_SYMBOL=CFA
+
+# =============================================================================
+# PERSONNALISATION
+# =============================================================================
+BRAND_NAME=Artisanat Sénégalais
+BRAND_LOGO=/static/images/logo.png
+BRAND_FAVICON=/static/images/favicon.ico
+BRAND_COLORS={"primary":"#E67E22","secondary":"#2C3E50","accent":"#F39C12"}
+BRAND_FONTS={"primary":"Poppins","secondary":"Open Sans"}
+
+# =============================================================================
+# CONTACT ET SUPPORT
+# =============================================================================
+CONTACT_EMAIL=contact@artisanat-senegal.com
+SUPPORT_EMAIL=support@artisanat-senegal.com
+SALES_EMAIL=sales@artisanat-senegal.com
+TECHNICAL_EMAIL=tech@artisanat-senegal.com
+EMERGENCY_CONTACT=+221-XX-XXX-XXXX
+
+# =============================================================================
+# DOCUMENTATION
+# =============================================================================
+API_DOCUMENTATION_URL=https://docs.artisanat-senegal.com/api
+USER_MANUAL_URL=https://docs.artisanat-senegal.com/user
+DEVELOPER_DOCS_URL=https://docs.artisanat-senegal.com/dev
+CHANGELOG_URL=https://docs.artisanat-senegal.com/changelog
+
+# =============================================================================
+# LICENCE ET DROITS
+# =============================================================================
+LICENSE_TYPE=MIT
+COPYRIGHT_HOLDER=Artisanat Sénégalais
+COPYRIGHT_YEAR=2024
+TRADEMARK_OWNER=Artisanat Sénégalais
+LICENSE_URL=https://github.com/artisanat-senegal/artisanat-platform/blob/main/LICENSE
+
+# =============================================================================
+# NOTES ET COMMENTAIRES
+# =============================================================================
+# Ce fichier contient toutes les variables d'environnement nécessaires pour la production
+# Assurez-vous de modifier toutes les valeurs par défaut avant le déploiement
+# Gardez ce fichier sécurisé et ne le committez jamais dans le dépôt Git
+# Utilisez des mots de passe forts et des clés secrètes uniques
+# Testez la configuration dans un environnement de staging avant la production

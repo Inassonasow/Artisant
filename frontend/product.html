@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détail Produit - Plateforme Artisanat Sénégalais</title>
+    <meta name="description" content="Découvrez les détails de ce produit artisanal unique, son artisan et ses caractéristiques.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Détail Produit - Artisanat Sénégalais">
+    <meta property="og:description" content="Découvrez ce produit artisanal unique">
+    <meta property="og:type" content="product">
+    <meta property="og:url" content="https://artisanat-senegal.com/product">
+    
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Produit Artisanal",
+        "description": "Produit artisanal sénégalais authentique",
+        "url": "https://artisanat-senegal.com/product"
+    }
+    </script>
+    
+    <!-- Preload fonts -->
+    <link rel="preload" href="https://rsms.me/inter/inter.css" as="style">
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+    
+    <!-- Heroicons -->
+    <script src="https://unpkg.com/heroicons@2.0.18/24/outline/esm/index.js" type="module"></script>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/dark.css">
+    <link rel="stylesheet" href="assets/css/senegal.css">
+</head>
+<body>
+    <!-- Skip link -->
+    <a href="#main-content" class="skip-link">Passer au contenu principal</a>
+    
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="container">
+            <div class="header__content">
+                <a href="index.html" class="header__brand" aria-label="Retour à l'accueil">
+                    <h1>Artisanat Sénégalais</h1>
+                </a>
+                
+                <nav class="nav" role="navigation" aria-label="Navigation principale">
+                    <ul class="nav__list">
+                        <li><a href="index.html" class="nav__link">Accueil</a></li>
+                        <li><a href="products.html" class="nav__link">Produits</a></li>
+                        <li><a href="artisans.html" class="nav__link">Artisans</a></li>
+                        <li><a href="contact.html" class="nav__link">Contact</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header__actions">
+                    <button class="btn btn--ghost favorites-btn" aria-label="Voir mes favoris">
+                        <svg class="icon" aria-hidden="true">
+                            <use href="#heart"></use>
+                        </svg>
+                        <span class="favorites-count">0</span>
+                    </button>
+                    
+                    <button class="theme-toggle" aria-label="Basculer le thème">
+                        <svg class="icon icon--sun" aria-hidden="true">
+                            <use href="#sun"></use>
+                        </svg>
+                        <svg class="icon icon--moon" aria-hidden="true">
+                            <use href="#moon"></use>
+                        </svg>
+                    </button>
+                    
+                    <button class="burger-menu" aria-label="Menu mobile" aria-expanded="false">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main content -->
+    <main id="main-content" class="main" role="main">
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+            <div class="container">
+                <ol class="breadcrumb__list">
+                                         <li><a href="index.html">Accueil</a></li>
+                    <li><a href="products.html">Produits</a></li>
+                    <li aria-current="page"><span id="product-name">Produit</span></li>
+                </ol>
+            </div>
+        </nav>
+        
+        <!-- Product detail -->
+        <section class="product-detail">
+            <div class="container">
+                <div class="product-detail__content">
+                    <!-- Product gallery -->
+                    <div class="product-gallery">
+                        <div class="product-gallery__main">
+                            <img id="main-image" src="" alt="" class="product-gallery__image">
+                        </div>
+                        
+                        <div class="product-gallery__thumbs" id="gallery-thumbs">
+                            <!-- Thumbnails will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <!-- Product info -->
+                    <div class="product-info">
+                        <h1 id="product-title" class="product-info__title">Nom du produit</h1>
+                        
+                        <div class="product-info__meta">
+                            <span class="product-info__category" id="product-category">Catégorie</span>
+                            <span class="product-info__artisan" id="product-artisan">Artisan</span>
+                        </div>
+                        
+                        <div class="product-info__rating">
+                            <div class="rating" id="product-rating">
+                                <!-- Rating stars will be populated by JavaScript -->
+                            </div>
+                            <span class="rating-count" id="rating-count">(0 avis)</span>
+                        </div>
+                        
+                        <div class="product-info__price">
+                            <span class="price" id="product-price">0 FCFA</span>
+                            <span class="availability" id="product-availability">Disponible</span>
+                        </div>
+                        
+                        <div class="product-info__description">
+                            <p id="product-description">Description du produit...</p>
+                        </div>
+                        
+                        <div class="product-info__details">
+                            <h3>Caractéristiques</h3>
+                            <ul class="product-details__list" id="product-details">
+                                <!-- Details will be populated by JavaScript -->
+                            </ul>
+                        </div>
+                        
+                        <div class="product-info__actions">
+                            <button class="btn btn--primary btn--large" id="contact-artisan">
+                                <svg class="icon" aria-hidden="true">
+                                    <use href="#envelope"></use>
+                                </svg>
+                                Contacter l'artisan
+                            </button>
+                            
+                            <button class="btn btn--outline btn--large" id="add-to-favorites">
+                                <svg class="icon" aria-hidden="true">
+                                    <use href="#heart"></use>
+                                </svg>
+                                Ajouter aux favoris
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Artisan info -->
+        <section class="artisan-info">
+            <div class="container">
+                <h2>À propos de l'artisan</h2>
+                
+                <div class="artisan-card" id="artisan-card">
+                    <!-- Artisan info will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- Testimonials -->
+        <section class="testimonials">
+            <div class="container">
+                <div class="testimonials__header">
+                    <h2>Avis clients</h2>
+                    <button class="btn btn--outline" id="add-testimonial">Ajouter un avis</button>
+                </div>
+                
+                <div class="testimonials__list" id="testimonials-list">
+                    <!-- Testimonials will be populated by JavaScript -->
+                </div>
+                
+                <!-- Add testimonial form -->
+                <div class="testimonial-form" id="testimonial-form" style="display: none;">
+                    <h3>Partagez votre expérience</h3>
+                    <form id="add-testimonial-form" class="form">
+                        <div class="form__group">
+                            <label for="testimonial-name" class="form__label">Votre nom *</label>
+                            <input type="text" id="testimonial-name" name="name" class="form__input" required>
+                        </div>
+                        
+                        <div class="form__group">
+                            <label for="testimonial-rating" class="form__label">Note *</label>
+                            <div class="rating-input" id="rating-input">
+                                <!-- Rating stars will be populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="form__group">
+                            <label for="testimonial-comment" class="form__label">Votre avis *</label>
+                            <textarea id="testimonial-comment" name="comment" class="form__textarea" rows="4" required placeholder="Partagez votre expérience avec ce produit..."></textarea>
+                        </div>
+                        
+                        <div class="form__actions">
+                            <button type="submit" class="btn btn--primary">Publier l'avis</button>
+                            <button type="button" class="btn btn--outline" id="cancel-testimonial">Annuler</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Related products -->
+        <section class="related-products">
+            <div class="container">
+                <h2>Produits similaires</h2>
+                
+                <div class="products__grid" id="related-products">
+                    <!-- Related products will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h3>Artisanat Sénégalais</h3>
+                    <p>Valoriser et promouvoir l'excellence de l'artisanat traditionnel sénégalais</p>
+                </div>
+                
+                <div class="footer__section">
+                    <h4>Navigation</h4>
+                    <ul class="footer__links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="products.html">Produits</a></li>
+                        <li><a href="artisans.html">Artisans</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer__section">
+                    <h4>Contact</h4>
+                    <ul class="footer__contact">
+                        <li>📧 contact@artisanat-senegal.com</li>
+                        <li>📱 +221 77 123 45 67</li>
+                        <li>📍 Dakar, Sénégal</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer__bottom">
+                <p>&copy; 2024 Artisanat Sénégalais. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script type="module" src="assets/js/main.js"></script>
+    <script type="module" src="assets/js/pages/product.js"></script>
+</body>
+</html>
+

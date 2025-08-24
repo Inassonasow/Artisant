@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+         xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    
+    <!-- Page d'accueil -->
+    <url>
+        <loc>https://artisanat-senegal.com/</loc>
+        <lastmod>2024-01-01</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>1.0</priority>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://artisanat-senegal.com/" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://artisanat-senegal.com/en/" />
+    </url>
+    
+    <!-- Page des produits -->
+    <url>
+        <loc>https://artisanat-senegal.com/pages/products.html</loc>
+        <lastmod>2024-01-01</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>0.9</priority>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://artisanat-senegal.com/pages/products.html" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://artisanat-senegal.com/en/pages/products.html" />
+    </url>
+    
+    <!-- Page des artisans -->
+    <url>
+        <loc>https://artisanat-senegal.com/pages/artisans.html</loc>
+        <lastmod>2024-01-01</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://artisanat-senegal.com/pages/artisans.html" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://artisanat-senegal.com/en/pages/artisans.html" />
+    </url>
+    
+    <!-- Page de contact -->
+    <url>
+        <loc>https://artisanat-senegal.com/pages/contact.html</loc>
+        <lastmod>2024-01-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://artisanat-senegal.com/pages/contact.html" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://artisanat-senegal.com/en/pages/contact.html" />
+    </url>
+    
+    <!-- Page des favoris -->
+    <url>
+        <loc>https://artisanat-senegal.com/pages/favoris.html</loc>
+        <lastmod>2024-01-01</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.5</priority>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://artisanat-senegal.com/pages/favoris.html" />
+        <xhtml:link rel="alternate" hreflang="en" href="https://artisanat-senegal.com/en/pages/favoris.html" />
+    </url>
+    
+    <!-- Catégories de produits (exemples) -->
+    <url>
+        <loc>https://artisanat-senegal.com/pages/products.html?category=bijoux</loc>
+        <lastmod>2024-01-01</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    
+    <url>
+        <loc>https://artisanat-senegal.com/pages/products.html?category=textiles</loc>
+        <lastmod>2024-01-01</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    
+    <url>
+        <loc>https://artisanat-senegal.com/pages/products.html?category=decoration</loc>
+        <lastmod>2024-01-01</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    
+    <url>
+        <loc>https://artisanat-senegal.com/pages/products.html?category=poterie</loc>
+        <lastmod>2024-01-01</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    
+    <url>
+        <loc>https://artisanat-senegal.com/pages/products.html?category=cuir</loc>
+        <lastmod>2024-01-01</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    
+    <!-- Régions d'artisans (exemples) -->
+    <url>
+        <loc>https://artisanat-senegal.com/pages/artisans.html?region=dakar</loc>
+        <lastmod>2024-01-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    
+    <url>
+        <loc>https://artisanat-senegal.com/pages/artisans.html?region=thies</loc>
+        <lastmod>2024-01-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    
+    <url>
+        <loc>https://artisanat-senegal.com/pages/artisans.html?region=saint-louis</loc>
+        <lastmod>2024-01-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    
+    <url>
+        <loc>https://artisanat-senegal.com/pages/artisans.html?region=kaolack</loc>
+        <lastmod>2024-01-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    
+    <url>
+        <loc>https://artisanat-senegal.com/pages/artisans.html?region=ziguinchor</loc>
+        <lastmod>2024-01-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    
+</urlset>
+

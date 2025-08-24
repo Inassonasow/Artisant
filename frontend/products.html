@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produits d'Artisanat Sénégalais - Trésors Traditionnels 🇸🇳</title>
+    <meta name="description" content="Découvrez notre collection de produits d'artisanat sénégalais authentiques : pagnes, bijoux, masques, poteries. Qualité traditionnelle et patrimoine culturel.">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/dark.css">
+    <link rel="stylesheet" href="assets/css/senegal.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="header__brand">
+                <h1>🇸🇳 Artisanat Sénégalais</h1>
+            </a>
+            
+            <nav class="nav">
+                <ul class="nav__list">
+                    <li><a href="index.html" class="nav__link">Accueil</a></li>
+                    <li><a href="products.html" class="nav__link nav__link--active">Produits</a></li>
+                    <li><a href="artisans.html" class="nav__link">Artisans</a></li>
+                    <li><a href="contact.html" class="nav__link">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header__actions">
+                <button class="favorites-btn" id="favorites-btn">
+                    ❤️ Favoris
+                    <span class="favorites-count" id="favorites-count">0</span>
+                </button>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Changer le thème">
+                    🌙
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <h1 class="page-title">Nos Trésors d'Artisanat Sénégalais</h1>
+                <p class="page-description">
+                    Découvrez une collection unique de créations traditionnelles, 
+                    façonnées par nos maîtres artisans selon des techniques ancestrales transmises de génération en génération.
+                </p>
+            </div>
+        </section>
+
+        <!-- Filtres et Recherche -->
+        <section class="filters">
+            <div class="container">
+                <div class="filters__content">
+                    <!-- Recherche -->
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="Rechercher un produit..." class="search-input">
+                        <button class="search-btn" id="search-btn">🔍</button>
+                    </div>
+
+                    <!-- Filtres par catégorie -->
+                    <div class="category-filters">
+                        <h3>Filtrer par Métier :</h3>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-category="all">Tous</button>
+                            <button class="filter-btn" data-category="tisserands">🧵 Tisserands</button>
+                            <button class="filter-btn" data-category="bijoutiers">💍 Bijoutiers</button>
+                            <button class="filter-btn" data-category="sculpteurs">🗿 Sculpteurs</button>
+                            <button class="filter-btn" data-category="potiers">🏺 Potiers</button>
+                            <button class="filter-btn" data-category="cordonniers">👞 Cordonniers</button>
+                            <button class="filter-btn" data-category="charpentiers">🪑 Charpentiers</button>
+                            <button class="filter-btn" data-category="vanniers">🧺 Vanniers</button>
+                        </div>
+                    </div>
+
+                    <!-- Tri -->
+                    <div class="sort-options">
+                        <label for="sort-select">Trier par :</label>
+                        <select id="sort-select" class="sort-select">
+                            <option value="name">Nom A-Z</option>
+                            <option value="price-low">Prix croissant</option>
+                            <option value="price-high">Prix décroissant</option>
+                            <option value="rating">Note</option>
+                            <option value="newest">Plus récents</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grille des Produits -->
+        <section class="products">
+            <div class="container">
+                <div class="products__grid" id="products-grid">
+                    <!-- Produit 1: Pagne Mandjak -->
+                    <article class="product-card" data-category="tisserands">
+                        <div class="product-card__image">
+                            <img src="assets/img/products/pagne-mandjak.jpg" alt="Pagne Traditionnel Mandjak" class="product-card__img">
+                            <div class="product-card__badge">Populaire</div>
+                        </div>
+                        <div class="product-card__content">
+                            <span class="product-card__category">🧵 Tisserands</span>
+                            <h3 class="product-card__title">Pagne Traditionnel Mandjak</h3>
+                            <div class="product-card__rating">
+                                ⭐⭐⭐⭐⭐ <span>(127 avis)</span>
+                            </div>
+                            <p class="product-card__price">45 000 FCFA</p>
+                            <p class="product-card__description">
+                                Pagne aux motifs géométriques complexes, tissé à la main avec des fils de coton teints naturellement. 
+                                Chaque motif raconte une histoire ancestrale transmise de génération en génération.
+                            </p>
+                            <div class="product-card__details">
+                                <span class="detail-item">📍 Thiès, Sénégal</span>
+                                <span class="detail-item">👨‍🎨 Mamadou Diallo</span>
+                                <span class="detail-item">📏 2m x 1.2m</span>
+                            </div>
+                            <div class="product-card__actions">
+                                <a href="product.html?id=1" class="product-card__btn product-card__btn--primary">Voir Détails</a>
+                                <button class="product-card__btn product-card__btn--secondary add-to-favorites" data-product-id="1">
+                                    ❤️ Ajouter aux Favoris
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Produit 2: Bague en Or -->
+                    <article class="product-card" data-category="bijoutiers">
+                        <div class="product-card__image">
+                            <img src="assets/img/products/bague-or.jpg" alt="Bague Traditionnelle en Or" class="product-card__img">
+                            <div class="product-card__badge">Exclusif</div>
+                        </div>
+                        <div class="product-card__content">
+                            <span class="product-card__category">💍 Bijoutiers</span>
+                            <h3 class="product-card__title">Bague Traditionnelle en Or</h3>
+                            <div class="product-card__rating">
+                                ⭐⭐⭐⭐⭐ <span>(89 avis)</span>
+                            </div>
+                            <p class="product-card__price">125 000 FCFA</p>
+                            <p class="product-card__description">
+                                Bague en or 18 carats ornée de motifs géométriques ancestraux, créée selon les techniques traditionnelles 
+                                de la bijouterie sénégalaise. Un trésor de famille.
+                            </p>
+                            <div class="product-card__details">
+                                <span class="detail-item">📍 Saint-Louis, Sénégal</span>
+                                <span class="detail-item">👩‍🎨 Fatou Sall</span>
+                                <span class="detail-item">💍 Taille 18</span>
+                            </div>
+                            <div class="product-card__actions">
+                                <a href="product.html?id=2" class="product-card__btn product-card__btn--primary">Voir Détails</a>
+                                <button class="product-card__btn product-card__btn--secondary add-to-favorites" data-product-id="2">
+                                    ❤️ Ajouter aux Favoris
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Produit 3: Masque Diola -->
+                    <article class="product-card" data-category="sculpteurs">
+                        <div class="product-card__image">
+                            <img src="assets/img/products/masque-diola.jpg" alt="Masque Traditionnel Diola" class="product-card__img">
+                            <div class="product-card__badge">Sacré</div>
+                        </div>
+                        <div class="product-card__content">
+                            <span class="product-card__category">🗿 Sculpteurs</span>
+                            <h3 class="product-card__title">Masque Traditionnel Diola</h3>
+                            <div class="product-card__rating">
+                                ⭐⭐⭐⭐⭐ <span>(156 avis)</span>
+                            </div>
+                            <p class="product-card__price">85 000 FCFA</p>
+                            <p class="product-card__description">
+                                Masque sculpté dans du bois sacré, utilisé lors des cérémonies d'initiation. 
+                                Chaque détail est porteur de signification spirituelle et raconte l'histoire des ancêtres.
+                            </p>
+                            <div class="product-card__details">
+                                <span class="detail-item">📍 Casamance, Sénégal</span>
+                                <span class="detail-item">👨‍🎨 Ibrahima Ndiaye</span>
+                                <span class="detail-item">📏 45cm x 25cm</span>
+                            </div>
+                            <div class="product-card__actions">
+                                <a href="product.html?id=3" class="product-card__btn product-card__btn--primary">Voir Détails</a>
+                                <button class="product-card__btn product-card__btn--secondary add-to-favorites" data-product-id="3">
+                                    ❤️ Ajouter aux Favoris
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Produit 4: Vase Traditionnel -->
+                    <article class="product-card" data-category="potiers">
+                        <div class="product-card__image">
+                            <img src="assets/img/products/vase-traditionnel.jpg" alt="Vase Traditionnel en Terre Cuite" class="product-card__img">
+                        </div>
+                        <div class="product-card__content">
+                            <span class="product-card__category">🏺 Potiers</span>
+                            <h3 class="product-card__title">Vase Traditionnel en Terre Cuite</h3>
+                            <div class="product-card__rating">
+                                ⭐⭐⭐⭐⭐ <span>(78 avis)</span>
+                            </div>
+                            <p class="product-card__price">35 000 FCFA</p>
+                            <p class="product-card__description">
+                                Vase façonné à la main selon les techniques ancestrales, en argile rouge de Thiès. 
+                                Formes harmonieuses inspirées des traditions sénégalaises.
+                            </p>
+                            <div class="product-card__details">
+                                <span class="detail-item">📍 Thiès, Sénégal</span>
+                                <span class="detail-item">👨‍🎨 Modou Fall</span>
+                                <span class="detail-item">📏 Hauteur 30cm</span>
+                            </div>
+                            <div class="product-card__actions">
+                                <a href="product.html?id=4" class="product-card__btn product-card__btn--primary">Voir Détails</a>
+                                <button class="product-card__btn product-card__btn--secondary add-to-favorites" data-product-id="4">
+                                    ❤️ Ajouter aux Favoris
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Produit 5: Sandales Traditionnelles -->
+                    <article class="product-card" data-category="cordonniers">
+                        <div class="product-card__image">
+                            <img src="assets/img/products/sandales-traditionnelles.jpg" alt="Sandales Traditionnelles en Cuir" class="product-card__img">
+                        </div>
+                        <div class="product-card__content">
+                            <span class="product-card__category">👞 Cordonniers</span>
+                            <h3 class="product-card__title">Sandales Traditionnelles en Cuir</h3>
+                            <div class="product-card__rating">
+                                ⭐⭐⭐⭐⭐ <span>(92 avis)</span>
+                            </div>
+                            <p class="product-card__price">28 000 FCFA</p>
+                            <p class="product-card__description">
+                                Sandales en cuir tanné traditionnellement, avec semelle épaisse et lanières tressées. 
+                                Confortables et élégantes, parfaites pour les cérémonies traditionnelles.
+                            </p>
+                            <div class="product-card__details">
+                                <span class="detail-item">📍 Dakar, Sénégal</span>
+                                <span class="detail-item">👨‍🎨 Ousmane Diop</span>
+                                <span class="detail-item">👞 Toutes tailles</span>
+                            </div>
+                            <div class="product-card__actions">
+                                <a href="product.html?id=5" class="product-card__btn product-card__btn--primary">Voir Détails</a>
+                                <button class="product-card__btn product-card__btn--secondary add-to-favorites" data-product-id="5">
+                                    ❤️ Ajouter aux Favoris
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Produit 6: Panier Traditionnel -->
+                    <article class="product-card" data-category="vanniers">
+                        <div class="product-card__image">
+                            <img src="assets/img/products/panier-traditionnel.jpg" alt="Panier Traditionnel en Fibres Naturelles" class="product-card__img">
+                        </div>
+                        <div class="product-card__content">
+                            <span class="product-card__category">🧺 Vanniers</span>
+                            <h3 class="product-card__title">Panier Traditionnel en Fibres Naturelles</h3>
+                            <div class="product-card__rating">
+                                ⭐⭐⭐⭐⭐ <span>(65 avis)</span>
+                            </div>
+                            <p class="product-card__price">18 000 FCFA</p>
+                            <p class="product-card__description">
+                                Panier tressé à la main avec des fibres de raphia et de palmier. 
+                                Motifs traditionnels et formes élégantes, parfait pour la décoration ou l'usage quotidien.
+                            </p>
+                            <div class="product-card__details">
+                                <span class="detail-item">📍 Casamance, Sénégal</span>
+                                <span class="detail-item">👨‍🎨 Samba Camara</span>
+                                <span class="detail-item">📏 Diamètre 40cm</span>
+                            </div>
+                            <div class="product-card__actions">
+                                <a href="product.html?id=6" class="product-card__btn product-card__btn--primary">Voir Détails</a>
+                                <button class="product-card__btn product-card__btn--secondary add-to-favorites" data-product-id="6">
+                                    ❤️ Ajouter aux Favoris
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Produit 7: Porte Sculptée -->
+                    <article class="product-card" data-category="charpentiers">
+                        <div class="product-card__image">
+                            <img src="assets/img/products/porte-sculptee.jpg" alt="Porte Sculptée Traditionnelle" class="product-card__img">
+                        </div>
+                        <div class="product-card__content">
+                            <span class="product-card__category">🪑 Charpentiers</span>
+                            <h3 class="product-card__title">Porte Sculptée Traditionnelle</h3>
+                            <div class="product-card__rating">
+                                ⭐⭐⭐⭐⭐ <span>(43 avis)</span>
+                            </div>
+                            <p class="product-card__price">180 000 FCFA</p>
+                            <p class="product-card__description">
+                                Porte en bois précieux sculptée à la main avec des motifs traditionnels sénégalais. 
+                                Chaque détail raconte une histoire et perpétue notre patrimoine culturel.
+                            </p>
+                            <div class="product-card__details">
+                                <span class="detail-item">📍 Casamance, Sénégal</span>
+                                <span class="detail-item">👨‍🎨 Abdou Thiam</span>
+                                <span class="detail-item">📏 2.10m x 0.90m</span>
+                            </div>
+                            <div class="product-card__actions">
+                                <a href="product.html?id=7" class="product-card__btn product-card__btn--primary">Voir Détails</a>
+                                <button class="product-card__btn product-card__btn--secondary add-to-favorites" data-product-id="7">
+                                    ❤️ Ajouter aux Favoris
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Produit 8: Boubou Traditionnel -->
+                    <article class="product-card" data-category="tisserands">
+                        <div class="product-card__image">
+                            <img src="assets/img/products/boubou-traditionnel.jpg" alt="Boubou Traditionnel Sénégalais" class="product-card__img">
+                        </div>
+                        <div class="product-card__content">
+                            <span class="product-card__category">🧵 Tisserands</span>
+                            <h3 class="product-card__title">Boubou Traditionnel Sénégalais</h3>
+                            <div class="product-card__rating">
+                                ⭐⭐⭐⭐⭐ <span>(134 avis)</span>
+                            </div>
+                            <p class="product-card__price">65 000 FCFA</p>
+                            <p class="product-card__description">
+                                Boubou en tissu traditionnel tissé à la main, avec broderies et motifs géométriques ancestraux. 
+                                Élégant et confortable, parfait pour les cérémonies importantes.
+                            </p>
+                            <div class="product-card__details">
+                                <span class="detail-item">📍 Saint-Louis, Sénégal</span>
+                                <span class="detail-item">👨‍🎨 Moussa Ba</span>
+                                <span class="detail-item">👔 Toutes tailles</span>
+                            </div>
+                            <div class="product-card__actions">
+                                <a href="product.html?id=8" class="product-card__btn product-card__btn--primary">Voir Détails</a>
+                                <button class="product-card__btn product-card__btn--secondary add-to-favorites" data-product-id="8">
+                                    ❤️ Ajouter aux Favoris
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination">
+                    <button class="pagination__btn pagination__btn--prev" disabled>← Précédent</button>
+                    <div class="pagination__pages">
+                        <button class="pagination__page active">1</button>
+                        <button class="pagination__page">2</button>
+                        <button class="pagination__page">3</button>
+                    </div>
+                    <button class="pagination__btn pagination__btn--next">Suivant →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Culturelle -->
+        <section class="cultural-info">
+            <div class="container">
+                <div class="section-header">
+                    <h2>L'Artisanat Sénégalais : Un Patrimoine à Préserver</h2>
+                    <p>
+                        Chaque produit que vous découvrez ici est le fruit d'un savoir-faire ancestral, 
+                        transmis de génération en génération. Nos artisans perpétuent des techniques 
+                        qui ont traversé les siècles et qui racontent l'histoire de notre beau pays.
+                    </p>
+                </div>
+                
+                <div class="cultural-grid">
+                    <div class="cultural-item">
+                        <h3>🧵 Tisserands de Thiès</h3>
+                        <p>
+                            Les tisserands de Thiès sont réputés dans toute l'Afrique de l'Ouest pour la qualité 
+                            de leurs pagnes et boubous. Chaque motif géométrique a une signification profonde 
+                            et raconte une histoire familiale.
+                        </p>
+                    </div>
+                    
+                    <div class="cultural-item">
+                        <h3>💍 Bijoutiers de Saint-Louis</h3>
+                        <p>
+                            Saint-Louis, ancienne capitale de l'AOF, abrite des bijoutiers maîtres dans l'art 
+                            du filigrane et de la gravure. Leurs créations en or et argent sont de véritables 
+                            œuvres d'art transmises de père en fils.
+                        </p>
+                    </div>
+                    
+                    <div class="cultural-item">
+                        <h3>🗿 Sculpteurs de Casamance</h3>
+                        <p>
+                            La Casamance est le berceau de la sculpture traditionnelle sénégalaise. 
+                            Les masques et statuettes créés ici sont porteurs de significations spirituelles 
+                            profondes et sont utilisés lors des cérémonies d'initiation.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h3>Artisanat Sénégalais</h3>
+                    <p>Valoriser et préserver l'artisanat traditionnel sénégalais, transmettre notre patrimoine culturel aux générations futures.</p>
+                </div>
+                
+                <div class="footer__section">
+                    <h4>Nos Catégories</h4>
+                    <ul class="footer__links">
+                        <li><a href="products.html?category=tisserands">Tisserands</a></li>
+                        <li><a href="products.html?category=bijoutiers">Bijoutiers</a></li>
+                        <li><a href="products.html?category=sculpteurs">Sculpteurs</a></li>
+                        <li><a href="products.html?category=potiers">Potiers</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer__section">
+                    <h4>Informations</h4>
+                    <ul class="footer__links">
+                        <li><a href="about.html">À Propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="shipping.html">Livraison</a></li>
+                        <li><a href="returns.html">Retours</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer__section">
+                    <h4>Contact</h4>
+                    <ul class="footer__contact">
+                        <li>📍 Dakar, Sénégal</li>
+                        <li>📞 +221 33 123 45 67</li>
+                        <li>✉️ contact@artisanat-senegal.sn</li>
+                    </ul>
+                    
+                    <div class="footer__social">
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="WhatsApp">📱</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer__bottom">
+                <p>&copy; 2024 Artisanat Sénégalais. Tous droits réservés. | 🇸🇳 Fierté du Sénégal</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script type="module" src="assets/js/main.js"></script>
+    <script type="module" src="assets/js/products.js"></script>
+</body>
+</html>
+
+
+

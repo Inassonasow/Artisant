@@ -1,0 +1,10 @@
+# Images des Artisans
+# Ce fichier est un placeholder en attendant les vraies images
+# 
+# Images référencées dans le code :
+# - mamadou-diallo.jpg
+# - fatou-sall.jpg
+# - ibrahima-ndiaye.jpg
+#
+# Pour remplacer ces placeholders, ajoutez vos vraies images
+# avec les mêmes noms de fichiers

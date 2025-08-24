@@ -1,0 +1,8 @@
+# Image Hero
+# Ce fichier est un placeholder en attendant la vraie image
+# 
+# Image référencée dans le code :
+# - hero-artisanat-senegal.jpg
+#
+# Pour remplacer ce placeholder, ajoutez votre vraie image
+# avec le même nom de fichier

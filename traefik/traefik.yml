@@ -1,0 +1,300 @@
+# Configuration de Traefik pour Artisanat Sénégalais
+global:
+  checkNewVersion: false
+  sendAnonymousUsage: false
+
+# Configuration de l'API et du dashboard
+api:
+  dashboard: true
+  debug: true
+  insecure: true  # À désactiver en production
+
+# Configuration des entrées
+entryPoints:
+  web:
+    address: ":80"
+    http:
+      redirections:
+        entrypoint:
+          to: websecure
+          scheme: https
+          permanent: true
+  
+  websecure:
+    address: ":443"
+    http:
+      tls:
+        certResolver: letsencrypt
+
+# Configuration des providers
+providers:
+  docker:
+    endpoint: "unix:///var/run/docker.sock"
+    exposedByDefault: false
+    network: artisanat_network
+  
+  file:
+    directory: /etc/traefik/dynamic
+    watch: true
+
+# Configuration des certificats
+certificatesResolvers:
+  letsencrypt:
+    acme:
+      email: admin@artisanat-senegal.com
+      storage: /etc/traefik/certificates/acme.json
+      httpChallenge:
+        entryPoint: web
+      tlsChallenge: {}
+      caServer: https://acme-v02.api.letsencrypt.org/directory
+
+# Configuration des middlewares
+http:
+  middlewares:
+    # Middleware de sécurité
+    security-headers:
+      headers:
+        frameDeny: true
+        contentTypeNosniff: true
+        browserXssFilter: true
+        referrerPolicy: "strict-origin-when-cross-origin"
+        contentSecurityPolicy: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' https:; connect-src 'self' https:;"
+        permissionsPolicy: "camera=(), microphone=(), geolocation=()"
+    
+    # Middleware de compression
+    compress:
+      compress: {}
+    
+    # Middleware de rate limiting
+    rate-limit:
+      rateLimit:
+        burst: 100
+        average: 50
+    
+    # Middleware de CORS
+    cors:
+      headers:
+        accessControlAllowMethods:
+          - GET
+          - POST
+          - PUT
+          - DELETE
+          - OPTIONS
+        accessControlAllowHeaders:
+          - Content-Type
+          - Authorization
+          - X-Requested-With
+        accessControlAllowOriginList:
+          - "https://artisanat-senegal.com"
+          - "https://www.artisanat-senegal.com"
+        accessControlMaxAge: 86400
+        addVaryHeader: true
+    
+    # Middleware de redirection HTTPS
+    redirect-https:
+      redirectScheme:
+        scheme: https
+        permanent: true
+    
+    # Middleware de stripping des préfixes
+    strip-prefix:
+      stripPrefix:
+        prefixes:
+          - /api
+    
+    # Middleware d'ajout de préfixes
+    add-prefix:
+      addPrefix:
+        prefix: /api
+    
+    # Middleware de réécriture d'URL
+    rewrite-url:
+      replacePath:
+        path: /api
+    
+    # Middleware de cache
+    cache:
+      headers:
+        customRequestHeaders:
+          X-Forwarded-Proto: "https"
+    
+    # Middleware de logging
+    logging:
+      accessLog:
+        filePath: "/var/log/traefik/access.log"
+        format: json
+        fields:
+          defaultMode: keep
+          headers:
+            defaultMode: keep
+            names:
+              User-Agent: keep
+              Authorization: redact
+              Content-Type: keep
+              X-Forwarded-For: keep
+              X-Real-IP: keep
+
+# Configuration des logs
+log:
+  level: INFO
+  filePath: "/var/log/traefik/traefik.log"
+  format: json
+
+# Configuration des métriques
+metrics:
+  prometheus:
+    addEntryPointsLabels: true
+    addServicesLabels: true
+    buckets:
+      - 0.1
+      - 0.3
+      - 1.2
+      - 5.0
+
+# Configuration des access logs
+accessLog:
+  filePath: "/var/log/traefik/access.log"
+  format: json
+  fields:
+    defaultMode: keep
+    headers:
+      defaultMode: keep
+      names:
+        User-Agent: keep
+        Authorization: redact
+        Content-Type: keep
+        X-Forwarded-For: keep
+        X-Real-IP: keep
+
+# Configuration des providers de configuration dynamique
+providers:
+  docker:
+    endpoint: "unix:///var/run/docker.sock"
+    exposedByDefault: false
+    network: artisanat_network
+    useBindPortIP: false
+    swarmMode: false
+    swarmModeRefreshSeconds: 15
+  
+  file:
+    directory: /etc/traefik/dynamic
+    watch: true
+
+# Configuration des services par défaut
+http:
+  services:
+    # Service backend
+    backend:
+      loadBalancer:
+        servers:
+          - url: "http://backend:8000"
+        healthCheck:
+          path: /health/
+          interval: "10s"
+          timeout: "5s"
+          headers:
+            User-Agent: "Traefik Health Check"
+    
+    # Service frontend
+    frontend:
+      loadBalancer:
+        servers:
+          - url: "http://frontend:8000"
+        healthCheck:
+          path: /
+          interval: "10s"
+          timeout: "5s"
+          headers:
+            User-Agent: "Traefik Health Check"
+    
+    # Service API
+    api:
+      loadBalancer:
+        servers:
+          - url: "http://backend:8000"
+        healthCheck:
+          path: /api/health/
+          interval: "10s"
+          timeout: "5s"
+          headers:
+            User-Agent: "Traefik Health Check"
+
+# Configuration des routes par défaut
+http:
+  routers:
+    # Route pour le backend
+    backend:
+      rule: "Host(`api.artisanat-senegal.com`) || PathPrefix(`/api/`)"
+      service: backend
+      middlewares:
+        - security-headers
+        - cors
+        - rate-limit
+        - strip-prefix
+      tls:
+        certResolver: letsencrypt
+    
+    # Route pour le frontend
+    frontend:
+      rule: "Host(`artisanat-senegal.com`) || Host(`www.artisanat-senegal.com`)"
+      service: frontend
+      middlewares:
+        - security-headers
+        - compress
+        - cache
+      tls:
+        certResolver: letsencrypt
+    
+    # Route pour l'admin
+    admin:
+      rule: "Host(`admin.artisanat-senegal.com`) || PathPrefix(`/admin/`)"
+      service: backend
+      middlewares:
+        - security-headers
+        - cors
+        - rate-limit
+      tls:
+        certResolver: letsencrypt
+    
+    # Route pour les médias
+    media:
+      rule: "PathPrefix(`/media/`)"
+      service: backend
+      middlewares:
+        - security-headers
+        - cache
+      tls:
+        certResolver: letsencrypt
+    
+    # Route pour les fichiers statiques
+    static:
+      rule: "PathPrefix(`/static/`)"
+      service: backend
+      middlewares:
+        - security-headers
+        - cache
+      tls:
+        certResolver: letsencrypt
+
+# Configuration des middlewares globaux
+http:
+  middlewares:
+    # Middleware de sécurité global
+    global-security:
+      headers:
+        frameDeny: true
+        contentTypeNosniff: true
+        browserXssFilter: true
+        referrerPolicy: "strict-origin-when-cross-origin"
+        contentSecurityPolicy: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' https:; connect-src 'self' https:;"
+        permissionsPolicy: "camera=(), microphone=(), geolocation=()"
+        customRequestHeaders:
+          X-Forwarded-Proto: "https"
+        customResponseHeaders:
+          X-Robots-Tag: "noindex,nofollow,nosnippet,noarchive,notranslate,noimageindex"
+        sslRedirect: true
+        forceSTSHeader: true
+        stsIncludeSubdomains: true
+        stsPreload: true
+        stsSeconds: 31536000
+

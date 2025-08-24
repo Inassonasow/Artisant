@@ -1,0 +1,601 @@
+/* ===== STYLES SPÉCIFIQUES À L'ARTISANAT SÉNÉGALAIS ===== */
+
+/* 🎨 Couleurs du Sénégal */
+:root {
+    /* Couleurs traditionnelles sénégalaises */
+    --senegal-green: #00853E;      /* Vert du drapeau sénégalais */
+    --senegal-yellow: #FFD700;     /* Jaune du drapeau sénégalais */
+    --senegal-red: #CE1126;        /* Rouge du drapeau sénégalais */
+    
+    /* Couleurs de la terre et de la nature */
+    --earth-brown: #8B4513;        /* Brun terre de Thiès */
+    --sand-beige: #F5DEB3;         /* Beige sable du Sahel */
+    --clay-red: #CD5C5C;           /* Rouge argile de Fatick */
+    --forest-green: #228B22;       /* Vert forêt de Casamance */
+    --ocean-blue: #4682B4;         /* Bleu océan de Saint-Louis */
+    
+    /* Couleurs des textiles traditionnels */
+    --indigo-deep: #191970;        /* Indigo profond des pagnes */
+    --ochre-warm: #D2691E;         /* Ocre chaud des teintures */
+    --gold-rich: #DAA520;          /* Or riche des bijoux */
+    --copper-burnished: #CD853F;   /* Cuivre des poteries */
+    
+    /* Couleurs d'accentuation */
+    --accent-orange: #FF8C00;      /* Orange vibrant */
+    --accent-purple: #9370DB;      /* Violet royal */
+    --accent-teal: #008080;        /* Bleu-vert */
+}
+
+/* 🌟 Styles pour les catégories d'artisanat */
+.category-card {
+    background: linear-gradient(135deg, var(--senegal-green), var(--forest-green));
+    border: 2px solid var(--senegal-yellow);
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.category-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.6s;
+}
+
+.category-card:hover::before {
+    left: 100%;
+}
+
+.category-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 20px 40px rgba(0, 133, 62, 0.3);
+    border-color: var(--senegal-yellow);
+}
+
+.category-card__icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.category-card__title {
+    color: var(--senegal-yellow);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.category-card__description {
+    color: white;
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+/* 🧵 Styles spécifiques pour les tisserands */
+.category-card[data-category="tisserands"] {
+    background: linear-gradient(135deg, var(--indigo-deep), var(--accent-purple));
+    border-color: var(--senegal-yellow);
+}
+
+/* 💍 Styles spécifiques pour les bijoutiers */
+.category-card[data-category="bijoutiers"] {
+    background: linear-gradient(135deg, var(--gold-rich), var(--accent-orange));
+    border-color: var(--senegal-yellow);
+}
+
+/* 🗿 Styles spécifiques pour les sculpteurs */
+.category-card[data-category="sculpteurs"] {
+    background: linear-gradient(135deg, var(--earth-brown), var(--clay-red));
+    border-color: var(--senegal-yellow);
+}
+
+/* 🏺 Styles spécifiques pour les potiers */
+.category-card[data-category="potiers"] {
+    background: linear-gradient(135deg, var(--clay-red), var(--accent-orange));
+    border-color: var(--senegal-yellow);
+}
+
+/* 👞 Styles spécifiques pour les cordonniers */
+.category-card[data-category="cordonniers"] {
+    background: linear-gradient(135deg, var(--earth-brown), var(--sand-beige));
+    border-color: var(--senegal-yellow);
+}
+
+/* 🪑 Styles spécifiques pour les charpentiers */
+.category-card[data-category="charpentiers"] {
+    background: linear-gradient(135deg, var(--forest-green), var(--earth-brown));
+    border-color: var(--senegal-yellow);
+}
+
+/* 🧺 Styles spécifiques pour les vanniers */
+.category-card[data-category="vanniers"] {
+    background: linear-gradient(135deg, var(--sand-beige), var(--accent-teal));
+    border-color: var(--senegal-yellow);
+}
+
+/* 🎭 Styles pour les cartes de produits */
+.product-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid transparent;
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 25px 50px rgba(0, 133, 62, 0.2);
+    border-color: var(--senegal-yellow);
+}
+
+.product-card__image {
+    position: relative;
+    overflow: hidden;
+    height: 250px;
+}
+
+.product-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.product-card:hover .product-card__img {
+    transform: scale(1.1);
+}
+
+.product-card__badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: linear-gradient(135deg, var(--senegal-red), var(--accent-orange));
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(206, 17, 38, 0.3);
+}
+
+.product-card__content {
+    padding: 1.5rem;
+}
+
+.product-card__category {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--senegal-green), var(--forest-green));
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 133, 62, 0.2);
+}
+
+.product-card__title {
+    color: var(--earth-brown);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+}
+
+.product-card__rating {
+    color: var(--gold-rich);
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.product-card__rating span {
+    color: var(--earth-brown);
+    font-size: 0.9rem;
+}
+
+.product-card__price {
+    color: var(--senegal-red);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.product-card__description {
+    color: var(--earth-brown);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.product-card__details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.detail-item {
+    background: var(--sand-beige);
+    color: var(--earth-brown);
+    padding: 0.3rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.product-card__actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.product-card__btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 25px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.product-card__btn--primary {
+    background: linear-gradient(135deg, var(--senegal-green), var(--forest-green));
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 133, 62, 0.3);
+}
+
+.product-card__btn--primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 133, 62, 0.4);
+}
+
+.product-card__btn--secondary {
+    background: linear-gradient(135deg, var(--senegal-yellow), var(--accent-orange));
+    color: var(--earth-brown);
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+}
+
+.product-card__btn--secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4);
+}
+
+/* ❤️ Styles pour les favoris */
+.add-to-favorites.favorited {
+    background: linear-gradient(135deg, var(--senegal-red), var(--accent-orange)) !important;
+    color: white !important;
+}
+
+/* 🔍 Styles pour les filtres */
+.filters {
+    background: linear-gradient(135deg, var(--sand-beige), white);
+    padding: 2rem 0;
+    margin-bottom: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.filters__content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+}
+
+.search-box {
+    display: flex;
+    max-width: 500px;
+    width: 100%;
+    position: relative;
+}
+
+.search-input {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    border: 2px solid var(--senegal-green);
+    border-radius: 25px 0 0 25px;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.search-input:focus {
+    border-color: var(--senegal-yellow);
+    box-shadow: 0 0 0 3px rgba(0, 133, 62, 0.1);
+}
+
+.search-btn {
+    background: linear-gradient(135deg, var(--senegal-green), var(--forest-green));
+    color: white;
+    border: none;
+    padding: 1rem 1.5rem;
+    border-radius: 0 25px 25px 0;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.search-btn:hover {
+    background: linear-gradient(135deg, var(--forest-green), var(--senegal-green));
+    transform: scale(1.05);
+}
+
+.category-filters h3 {
+    color: var(--earth-brown);
+    margin-bottom: 1rem;
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.filter-btn {
+    background: white;
+    border: 2px solid var(--senegal-green);
+    color: var(--senegal-green);
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.filter-btn:hover {
+    background: var(--senegal-green);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 133, 62, 0.3);
+}
+
+.filter-btn.active {
+    background: var(--senegal-green);
+    color: white;
+    border-color: var(--senegal-yellow);
+    box-shadow: 0 8px 20px rgba(0, 133, 62, 0.3);
+}
+
+.sort-options {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.sort-options label {
+    color: var(--earth-brown);
+    font-weight: 600;
+}
+
+.sort-select {
+    padding: 0.8rem 1.5rem;
+    border: 2px solid var(--senegal-green);
+    border-radius: 25px;
+    background: white;
+    color: var(--earth-brown);
+    font-size: 0.9rem;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.sort-select:focus {
+    border-color: var(--senegal-yellow);
+    box-shadow: 0 0 0 3px rgba(0, 133, 62, 0.1);
+}
+
+/* 📄 Styles pour la pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 3rem;
+}
+
+.pagination__btn {
+    background: linear-gradient(135deg, var(--senegal-green), var(--forest-green));
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 600;
+}
+
+.pagination__btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 133, 62, 0.3);
+}
+
+.pagination__btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pagination__pages {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.pagination__page {
+    background: white;
+    border: 2px solid var(--senegal-green);
+    color: var(--senegal-green);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 600;
+}
+
+.pagination__page:hover {
+    background: var(--senegal-green);
+    color: white;
+    transform: scale(1.1);
+}
+
+.pagination__page.active {
+    background: var(--senegal-green);
+    color: white;
+    border-color: var(--senegal-yellow);
+    box-shadow: 0 4px 12px rgba(0, 133, 62, 0.3);
+}
+
+/* 🌟 Styles pour les informations culturelles */
+.cultural-info {
+    background: linear-gradient(135deg, var(--sand-beige), white);
+    padding: 4rem 0;
+    margin-top: 4rem;
+    border-radius: 20px;
+}
+
+.cultural-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.cultural-item {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid var(--senegal-green);
+    transition: all 0.3s;
+}
+
+.cultural-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 133, 62, 0.2);
+}
+
+.cultural-item h3 {
+    color: var(--senegal-green);
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.cultural-item p {
+    color: var(--earth-brown);
+    line-height: 1.6;
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+    .filters__content {
+        gap: 1.5rem;
+    }
+    
+    .filter-buttons {
+        gap: 0.5rem;
+    }
+    
+    .filter-btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.8rem;
+    }
+    
+    .product-card__actions {
+        flex-direction: column;
+    }
+    
+    .product-card__btn {
+        min-width: auto;
+    }
+    
+    .cultural-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .category-card {
+        padding: 1.5rem;
+    }
+    
+    .category-card__icon {
+        font-size: 3rem;
+    }
+    
+    .category-card__title {
+        font-size: 1.3rem;
+    }
+    
+    .search-box {
+        flex-direction: column;
+    }
+    
+    .search-input,
+    .search-btn {
+        border-radius: 25px;
+    }
+}
+
+/* 🎨 Animations spéciales */
+@keyframes senegalPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.category-card:hover .category-card__icon {
+    animation: senegalPulse 1s infinite;
+}
+
+@keyframes senegalGlow {
+    0% { box-shadow: 0 0 5px var(--senegal-yellow); }
+    50% { box-shadow: 0 0 20px var(--senegal-yellow), 0 0 30px var(--senegal-yellow); }
+    100% { box-shadow: 0 0 5px var(--senegal-yellow); }
+}
+
+.product-card:hover .product-card__badge {
+    animation: senegalGlow 2s infinite;
+}
+
+/* 🌙 Support du thème sombre */
+[data-theme="dark"] .product-card {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+}
+
+[data-theme="dark"] .product-card__title,
+[data-theme="dark"] .product-card__description {
+    color: var(--dark-text);
+}
+
+[data-theme="dark"] .filters {
+    background: linear-gradient(135deg, var(--dark-surface), var(--dark-surface-secondary));
+}
+
+[data-theme="dark"] .cultural-info {
+    background: linear-gradient(135deg, var(--dark-surface), var(--dark-surface-secondary));
+}
+
+[data-theme="dark"] .cultural-item {
+    background: var(--dark-surface);
+    color: var(--dark-text);
+}

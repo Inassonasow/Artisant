@@ -1,0 +1,142 @@
+[
+  {
+    "model": "apps.core.product",
+    "pk": 1,
+    "fields": {
+      "name": "Collier en or filigrane",
+      "slug": "collier-or-filigrane",
+      "description": "Collier traditionnel en or 18 carats avec motifs filigrane, pièce unique",
+      "price": "150000.00",
+      "images": ["products/collier-or-filigrane-1.jpg", "products/collier-or-filigrane-2.jpg"],
+      "materials": "Or 18 carats, filigrane traditionnel, fermoir en or",
+      "made_time": "1-2 semaines",
+      "available": true,
+      "category": 1,
+      "artisan": 1,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "apps.core.product",
+    "pk": 2,
+    "fields": {
+      "name": "Boubou traditionnel",
+      "slug": "boubou-traditionnel",
+      "description": "Boubou en wax authentique, brodé à la main avec motifs traditionnels",
+      "price": "45000.00",
+      "images": ["products/boubou-wax-1.jpg", "products/boubou-wax-2.jpg"],
+      "materials": "Tissu wax 100% coton, fil de coton, boutons traditionnels",
+      "made_time": "1-2 semaines",
+      "available": true,
+      "category": 2,
+      "artisan": 2,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "apps.core.product",
+    "pk": 3,
+    "fields": {
+      "name": "Masque traditionnel",
+      "slug": "masque-traditionnel",
+      "description": "Masque sculpté en bois d'acajou, représentant un esprit protecteur",
+      "price": "75000.00",
+      "images": ["products/masque-bois-1.jpg", "products/masque-bois-2.jpg"],
+      "materials": "Bois d'acajou, pigments naturels, vernis écologique",
+      "made_time": "2-3 semaines",
+      "available": true,
+      "category": 4,
+      "artisan": 3,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "apps.core.product",
+    "pk": 4,
+    "fields": {
+      "name": "Vase en terre cuite",
+      "slug": "vase-terre-cuite",
+      "description": "Vase traditionnel en terre cuite, décoré de motifs géométriques",
+      "price": "25000.00",
+      "images": ["products/vase-terre-cuite-1.jpg", "products/vase-terre-cuite-2.jpg"],
+      "materials": "Terre cuite naturelle, pigments naturels, vernis écologique",
+      "made_time": "5-7 jours",
+      "available": true,
+      "category": 3,
+      "artisan": 4,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "apps.core.product",
+    "pk": 5,
+    "fields": {
+      "name": "Sac en cuir traditionnel",
+      "slug": "sac-cuir-traditionnel",
+      "description": "Sac à main en cuir de vache tanné naturellement, finitions soignées",
+      "price": "35000.00",
+      "images": ["products/sac-cuir-1.jpg", "products/sac-cuir-2.jpg"],
+      "materials": "Cuir de vache tanné naturellement, fil de cuir, fermeture en métal",
+      "made_time": "1 semaine",
+      "available": true,
+      "category": 5,
+      "artisan": 5,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "apps.core.product",
+    "pk": 6,
+    "fields": {
+      "name": "Bracelet en argent",
+      "slug": "bracelet-argent",
+      "description": "Bracelet en argent massif avec perles de corail, design traditionnel",
+      "price": "85000.00",
+      "images": ["products/bracelet-argent-1.jpg"],
+      "materials": "Argent 925, perles de corail, fermoir en argent",
+      "made_time": "1 semaine",
+      "available": true,
+      "category": 1,
+      "artisan": 1,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "apps.core.product",
+    "pk": 7,
+    "fields": {
+      "name": "Pagne en bazin",
+      "slug": "pagne-bazin",
+      "description": "Pagne en bazin riche, tissé à la main, parfait pour les cérémonies",
+      "price": "30000.00",
+      "images": ["products/pagne-bazin-1.jpg", "products/pagne-bazin-2.jpg"],
+      "materials": "Bazin 100% coton, broderies à la main, finitions soignées",
+      "made_time": "3-5 jours",
+      "available": true,
+      "category": 2,
+      "artisan": 2,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "apps.core.product",
+    "pk": 8,
+    "fields": {
+      "name": "Statuette de femme",
+      "slug": "statuette-femme",
+      "description": "Statuette en bois sculpté représentant une femme enceinte, symbole de fertilité",
+      "price": "60000.00",
+      "images": ["products/statuette-femme-1.jpg", "products/statuette-femme-2.jpg"],
+      "materials": "Bois d'acajou, pigments naturels, vernis écologique",
+      "made_time": "2-3 semaines",
+      "available": true,
+      "category": 4,
+      "artisan": 3,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  }
+]
+
+
+
+

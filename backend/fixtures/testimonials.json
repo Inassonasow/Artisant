@@ -1,0 +1,57 @@
+[
+  {
+    "model": "apps.core.testimonial",
+    "pk": 1,
+    "fields": {
+      "product": 1,
+      "author_name": "Marie Dupont",
+      "rating": 5,
+      "content": "Le collier en or filigrane est magnifique ! La qualité du travail est exceptionnelle. Je recommande vivement cet artisan.",
+      "created_at": "2024-01-15T00:00:00Z"
+    }
+  },
+  {
+    "model": "apps.core.testimonial",
+    "pk": 2,
+    "fields": {
+      "product": 2,
+      "author_name": "Jean-Luc Martin",
+      "rating": 4,
+      "content": "Le boubou traditionnel est parfait pour les cérémonies. Les finitions sont soignées et le tissu est de qualité.",
+      "created_at": "2024-01-20T00:00:00Z"
+    }
+  },
+  {
+    "model": "apps.core.testimonial",
+    "pk": 3,
+    "fields": {
+      "product": 3,
+      "author_name": "Sophie Bernard",
+      "rating": 5,
+      "content": "Le masque en bois est une œuvre d'art ! Chaque détail est sculpté avec précision. Un vrai chef-d'œuvre !",
+      "created_at": "2024-01-25T00:00:00Z"
+    }
+  },
+  {
+    "model": "apps.core.testimonial",
+    "pk": 4,
+    "fields": {
+      "product": 4,
+      "author_name": "Pierre Dubois",
+      "rating": 4,
+      "content": "Le vase en terre cuite est très élégant et s'intègre parfaitement dans mon salon. Un bel objet authentique.",
+      "created_at": "2024-01-30T00:00:00Z"
+    }
+  },
+  {
+    "model": "apps.core.testimonial",
+    "pk": 5,
+    "fields": {
+      "product": 5,
+      "author_name": "Claire Moreau",
+      "rating": 5,
+      "content": "Le sac en cuir est de très bonne qualité. Le cuir est doux et les finitions sont impeccables. Je l'adore !",
+      "created_at": "2024-02-05T00:00:00Z"
+    }
+  }
+]
