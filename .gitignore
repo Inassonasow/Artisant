@@ -1,0 +1,14 @@
+monenv/
+*.h5
+*.pth
+__pycache__/
+*.pyc
+db.sqlite3
+media/
+env/ 
+*.h5
+*.pth
+__pycache__/
+*.pyc
+db.sqlite3
+media/
